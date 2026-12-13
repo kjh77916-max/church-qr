@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>출퇴근 기록</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;background:#00463c;color:#fff;min-height:100vh}
+.w{max-width:480px;margin:0 auto;padding:40px 20px}
+h1{font-size:26px;margin:0 0 6px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 18px "Noto Sans KR",sans-serif;background:#e6f5c8;color:#00463c;cursor:pointer}
+.btn:disabled{opacity:.6}
+input{width:100%;font:700 28px/1 ui-monospace,monospace;letter-spacing:.3em;text-align:center;padding:14px;border-radius:14px;border:0;margin:12px 0}
+.card{background:#fff;color:#13201c;border-radius:20px;padding:28px 22px;text-align:center}
+.big{font-size:56px;font-weight:700;color:#00463c;line-height:1.1;margin:8px 0}
+.muted{color:#b9d6cd}.err{color:#ffb4a6}.sub{color:#5b6b66}
+</style></head><body><div class="w" id="app"><p class="muted">확인하는 중…</p></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbylnslnaFXBt4Tv-7s3LispLgWKzB4WDoL5fk28jSmj1VSoZbzpS6IVluJjNQyfq5UA/exec';
+var KEY='church-att-token',app=document.getElementById('app');
+var CODE=(new URLSearchParams(location.search).get('c')||'').replace(/\D/g,'').slice(0,8);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function getTok(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function setTok(t){try{localStorage.setItem(KEY,t);return localStorage.getItem(KEY)===t}catch(e){return false}}
+function call(params){var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
+ return fetch(API+'?'+q,{credentials:'omit',redirect:'follow',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function fail(){app.innerHTML='<div class="card"><h1>연결하지 못했습니다</h1><p>인터넷 연결을 확인하고 QR을 다시 찍어 주세요.</p></div>'}
+function regForm(msg){app.innerHTML='<h1>처음 한 번만 등록해 주세요</h1><p class="muted">관리자에게 받은 등록코드 6자리를 넣으면 이 폰이 본인 폰으로 등록됩니다.</p>'+
+'<input id="rc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"><button class="btn" id="go">등록하기</button><p class="err">'+esc(msg||'')+'</p>';
+document.getElementById('go').onclick=function(){var b=this,v=document.getElementById('rc').value;b.disabled=true;b.textContent='등록하는 중…';
+call({api:'register',code:v}).then(function(r){if(r.error){regForm(r.error);return}
+ if(!setTok(r.token)){regForm('이 브라우저에 저장할 수 없습니다. 개인정보 보호(시크릿) 모드가 아닌 일반 창으로 열어 주세요.');return}
+ if(CODE)doPunch();else app.innerHTML='<div class="card"><h1>'+esc(r.name)+' 님, 등록되었습니다</h1><p>이제 태블릿의 QR을 찍으면 출퇴근이 기록됩니다.</p></div>'}).catch(fail)}}
+function doPunch(){app.innerHTML='<p class="muted">기록하는 중…</p>';
+call({api:'punch',c:CODE,t:getTok()}).then(function(r){
+ if(r.error==='unregistered'){regForm();return}
+ if(r.error){app.innerHTML='<div class="card"><h1>'+esc(r.name?r.name+' 님':'')+'</h1><p>'+esc(r.error)+'</p></div>';return}
+ var msg=r.repeat?'방금 이미 기록되었습니다':r.action==='출근'?'출근했습니다':r.again?'퇴근 시각을 다시 기록했습니다':'퇴근했습니다. 수고하셨습니다';
+ app.innerHTML='<div class="card"><h1>'+esc(r.name)+' 님</h1><div class="big">'+esc(r.action)+' '+esc(r.time)+'</div><p>'+esc(msg)+'</p><p class="sub">오늘: 출근 '+esc(r.in||'—')+' · 퇴근 '+esc(r.out||'—')+'</p></div>';
+ history.replaceState(null,'',location.pathname)}).catch(fail)}
+var tok=getTok();
+if(!tok)regForm();
+else if(CODE)doPunch();
+else call({api:'who',t:tok}).then(function(r){if(r.error){regForm();return}
+ app.innerHTML='<div class="card"><h1>'+esc(r.name)+' 님 폰입니다</h1><p>출퇴근은 교회 태블릿의 QR을 찍어 주세요.</p><p class="sub">오늘: 출근 '+esc(r.in||'—')+' · 퇴근 '+esc(r.out||'—')+'</p></div>'}).catch(fail);
+</script></body></html>
