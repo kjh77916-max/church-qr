@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ebe5dc">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="업무보고">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAHFklEQVR42u2dQWhcRRiA5595qI1dGxrtpZeCLQQRrVZo8VZqesixoTnk0kILpTlU8SAIYiniwUsFDylFBT2YQ6U5eokl14iGRvFQbA+CiIeamjQxUXlvfg/TbkrMvjQVNjNvvu+Y3cC+2W/+mX/+mVnpP3raAKyHpQkAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADkAOQA5ADkAOQA5ADmgaRRRmytiXZP1Va9eVVWRYxM4a72qV/Vl1fgOGh42QkWik0NEjDGV98aYvt7Wvj27Rw5sa6oW4zMr3/7wU3hYK+Ij8yMuOdoN9NGpl4wxh4+dKQrX4JgxMGwmr4wZY978/IeyrJy1QZRYOmo8N/sEM/p6W+eH9g4Mj4Y/Vt6r16bK4ZwNkXLyytj4zMr07I2icGU0I2kscrTNmBh7d1dfb1lWYsWKhLZrMF7VV74oXOX96bc/jMqPKHIBEfGqReHOD+0NZhSFc9Y23ozQK4IZVuTj9984tL+/LCsbx4PbSBrIGHPxxAsDw6PBjNxWFELCUhRu5MC2onB6f2KeuxwiUnnf19s6fOxM5b1zma7LOWvLshoYHn3l+X2qGkM7bP0nCK1wfmhvUTj1msNQ0rGfWFHVkLr7yiPHaiuoqth8zQjDq4gcHDzZ19vyuvX9ZIvlkPtJysHBkyJiJWs5Qmu0nty2b8/u9lQs9wkprFEklkjGlwHIAZumoAnCGuV/EwdnLXJkHzxFbH7LbsixccywIqEu+l8GhkdVs153yVuOyoeYce7T62teOrS/f2DYqDE559YMK/cb4oGRpcxg+xlybI7gBPNQUllADkAOYM7xiNTs+q9/qea8QA4pbhZydPoi67eciYjLu0rcfDlUdfHPlUf4x7tLyzWv9jzxeOO3MxbN1kJEFv9cGTz1Ts3bFpaWzQNrG+HkyHc/3qz5r4Wl5bDjtfK+walvFsPKwtLyZte1yrKam18kW2k+O7b3mPub8Nal05xjXfJZJctohVRrc5OHT2SUyAGQS+QIu5f1oSNKzTlM66zPozKXy4RUVavOY4qIrPGjZvnLZ1OzLZodLcKCxMUTL9S8LRxvb19/EEQ5tL+//l6Qg4MnTQSnB5Dj/z1h4doXOnRgbHrWiBXjTfi+Q4zZ6L9W/UOOhOl0I4r6ujN24WqQTm/I4XqILOTotDJR+qpm0cJZ60VzPoRHKgvIAcgByAHIAcgByAHIAcgByAHIAYAc8PBwyn6VUIRr1+4BOe6xenYBM5DjXpAwxhhzaH//mpfCNjBBjszHkYHh0YHhDvZwVjZzOu0lzvyubeS4Fx6EViCVBeQA5ADkAOQA5ADkAOQA5IAsSXWFVDd1g9OWIsnWaIpEzUhrzTvRH/UpEjXj7tLyN199lsQHfvHIyK6+3hT9KFI04/adhdmvv0jlM39/bdyk+aNg6U1IK+8TMqPN3aXl5CJHYnKIiPokLwL96+9/zCYvQkWOTQ8rziWZfu/c0TKppS3pNbSIhJv8EuLFIyNF4dIKG+lNSEPPe2p7z2vHz/7+x90kQt3OHa1gBtlK93KWZ3buSOsDJ9fOScoRGjqhKM0KKS3eNCi8AXIAcgBzDkr2yFGbGVKyR471G5qSPXKsbwYleyak60PJHjk6TO4o2SNHzbBCyR456oIHJXsmpOubYSjZI8eGOQsle+ToGD8o2SNH01qcCSkgByAH5Akl+416T8YzG0r20CA5ulyyP3zsTFE45hzJmHH7zkLXNnNMTVxe/bUN5Iic7pfspyYum9QKqjnKkW7JHjm6MawkWrJHji4Fjy6X7I8cP5to5SyvbKWbJXtVfeLxx57a3kMqm17O0p2SfZ4xI2E5ulmyF1ZI01UEmJACcgByrJnuzc0vhuXwzJe3VFWMKcvq5s+/GmP8Vq/Jbn3kaC9qqaqvsv6t8GDD1MTluflFEVHkCMvh4zMrItL+/fBMI4dfTZtjWAje+k9QeW9FpmdvTF4Zc9ZW3mcbNpyzt+8sXLh6yxhTRRBEI5qQXrh6K5w2ztCPMKSKyFsffDI3v+isjaEIbGPpNNbOzS++/t4lK+KsLcsqnxJ55b0aUxRu8srY9OyNeMKne/rZlyPpOs7aX367PfPjzVdffq61vSeEEF95DTtGm4ivvLXWinjVa19eOvfpdWetj6ZXSP/R0/H0odBp+npb54f2Hhw8mUPRqyyrqYnL4zMr07M3YjvJF5ccbT+MMX29rX17do8c2NZsOS5cvTU3v/jgg8dDdHIYY0TE5jQtDTvpfXxzrBgLb6paqYqIc1a9NnVmGtZ1fOV9rE8Yb1VWVRu+7VvVxB0cKbwBcgByAHIAcgByAHIAcgByAHIAcgAgByAHIAcgByAHIAcgByAHIAcgBwByAHIAcgByAHIAcgByAHJA4/gXBRDmnrNW2scAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAHFklEQVR42u2dQWhcRRiA5595qI1dGxrtpZeCLQQRrVZo8VZqesixoTnk0kILpTlU8SAIYiniwUsFDylFBT2YQ6U5eokl14iGRvFQbA+CiIeamjQxUXlvfg/TbkrMvjQVNjNvvu+Y3cC+2W/+mX/+mVnpP3raAKyHpQkAOQA5ADkAOQA5ADkAOQA5ADkAOQCQA5ADkAOQA5ADkAOQA5ADkAOQAwA5ADkAOQA5ADkAOQA5ADmgaRRRmytiXZP1Va9eVVWRYxM4a72qV/Vl1fgOGh42QkWik0NEjDGV98aYvt7Wvj27Rw5sa6oW4zMr3/7wU3hYK+Ij8yMuOdoN9NGpl4wxh4+dKQrX4JgxMGwmr4wZY978/IeyrJy1QZRYOmo8N/sEM/p6W+eH9g4Mj4Y/Vt6r16bK4ZwNkXLyytj4zMr07I2icGU0I2kscrTNmBh7d1dfb1lWYsWKhLZrMF7VV74oXOX96bc/jMqPKHIBEfGqReHOD+0NZhSFc9Y23ozQK4IZVuTj9984tL+/LCsbx4PbSBrIGHPxxAsDw6PBjNxWFELCUhRu5MC2onB6f2KeuxwiUnnf19s6fOxM5b1zma7LOWvLshoYHn3l+X2qGkM7bP0nCK1wfmhvUTj1msNQ0rGfWFHVkLr7yiPHaiuoqth8zQjDq4gcHDzZ19vyuvX9ZIvlkPtJysHBkyJiJWs5Qmu0nty2b8/u9lQs9wkprFEklkjGlwHIAZumoAnCGuV/EwdnLXJkHzxFbH7LbsixccywIqEu+l8GhkdVs153yVuOyoeYce7T62teOrS/f2DYqDE559YMK/cb4oGRpcxg+xlybI7gBPNQUllADkAOYM7xiNTs+q9/qea8QA4pbhZydPoi67eciYjLu0rcfDlUdfHPlUf4x7tLyzWv9jzxeOO3MxbN1kJEFv9cGTz1Ts3bFpaWzQNrG+HkyHc/3qz5r4Wl5bDjtfK+walvFsPKwtLyZte1yrKam18kW2k+O7b3mPub8Nal05xjXfJZJctohVRrc5OHT2SUyAGQS+QIu5f1oSNKzTlM66zPozKXy4RUVavOY4qIrPGjZvnLZ1OzLZodLcKCxMUTL9S8LRxvb19/EEQ5tL+//l6Qg4MnTQSnB5Dj/z1h4doXOnRgbHrWiBXjTfi+Q4zZ6L9W/UOOhOl0I4r6ujN24WqQTm/I4XqILOTotDJR+qpm0cJZ60VzPoRHKgvIAcgByAHIAcgByAHIAcgByAHIAYAc8PBwyn6VUIRr1+4BOe6xenYBM5DjXpAwxhhzaH//mpfCNjBBjszHkYHh0YHhDvZwVjZzOu0lzvyubeS4Fx6EViCVBeQA5ADkAOQA5ADkAOQA5IAsSXWFVDd1g9OWIsnWaIpEzUhrzTvRH/UpEjXj7tLyN199lsQHfvHIyK6+3hT9KFI04/adhdmvv0jlM39/bdyk+aNg6U1IK+8TMqPN3aXl5CJHYnKIiPokLwL96+9/zCYvQkWOTQ8rziWZfu/c0TKppS3pNbSIhJv8EuLFIyNF4dIKG+lNSEPPe2p7z2vHz/7+x90kQt3OHa1gBtlK93KWZ3buSOsDJ9fOScoRGjqhKM0KKS3eNCi8AXIAcgBzDkr2yFGbGVKyR471G5qSPXKsbwYleyak60PJHjk6TO4o2SNHzbBCyR456oIHJXsmpOubYSjZI8eGOQsle+ToGD8o2SNH01qcCSkgByAH5Akl+416T8YzG0r20CA5ulyyP3zsTFE45hzJmHH7zkLXNnNMTVxe/bUN5Iic7pfspyYum9QKqjnKkW7JHjm6MawkWrJHji4Fjy6X7I8cP5to5SyvbKWbJXtVfeLxx57a3kMqm17O0p2SfZ4xI2E5ulmyF1ZI01UEmJACcgByrJnuzc0vhuXwzJe3VFWMKcvq5s+/GmP8Vq/Jbn3kaC9qqaqvsv6t8GDD1MTluflFEVHkCMvh4zMrItL+/fBMI4dfTZtjWAje+k9QeW9FpmdvTF4Zc9ZW3mcbNpyzt+8sXLh6yxhTRRBEI5qQXrh6K5w2ztCPMKSKyFsffDI3v+isjaEIbGPpNNbOzS++/t4lK+KsLcsqnxJ55b0aUxRu8srY9OyNeMKne/rZlyPpOs7aX367PfPjzVdffq61vSeEEF95DTtGm4ivvLXWinjVa19eOvfpdWetj6ZXSP/R0/H0odBp+npb54f2Hhw8mUPRqyyrqYnL4zMr07M3YjvJF5ccbT+MMX29rX17do8c2NZsOS5cvTU3v/jgg8dDdHIYY0TE5jQtDTvpfXxzrBgLb6paqYqIc1a9NnVmGtZ1fOV9rE8Yb1VWVRu+7VvVxB0cKbwBcgByAHIAcgByAHIAcgByAHIAcgAgByAHIAcgByAHIAcgByAHIAcgBwByAHIAcgByAHIAcgByAHJA4/gXBRDmnrNW2scAAAAASUVORK5CYII=">
+<title>업무보고</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{--e:1;--t:1;--c:1;color-scheme:light;--g:#284664;--ink:#22384f;--ink2:#4c4a47;--sub:#6b645c;--bg:#fcfbf9;--line:#e9e4dd;--rule:#e9e4dd;--inp:#cec9c1;--chip:#efeae3;--ring:#cec9c1;--co:#8f8880;--red:#c23a2b;--redbg:#fdeae6;--amb:#284664;--ambbg:#efeae3;--blue:#284664;--bluebg:#efeae3;--ok:#284664;--okbg:#efeae3;--sh:0 6px 22px rgba(70,60,48,.09);--sans:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:calc(15px*var(--t))/1.6 var(--sans);background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}svg{display:block}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#f1ece5 0,rgba(244,240,234,.95) 78%,rgba(244,240,234,0));padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;display:flex;align-items:center;gap:8px;min-height:58px}
+header h1{font:700 calc(18px*var(--t))/1.3 var(--sans);margin:0;flex:1}header button{background:none;border:0;min-width:44px;min-height:44px;margin:-6px;font-size:calc(14px*var(--t));color:var(--g);font-weight:600}
+.hero header{display:none}.ref{display:grid;place-items:center}.ref svg{width:21px;height:21px}.ref:disabled svg{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ref:disabled svg{animation:none;opacity:.4}}
+main{max-width:720px;margin:0 auto;padding:10px 18px calc(124px + env(safe-area-inset-bottom))}.hero main{padding-top:0}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23cec9c1' stop-opacity='.25'/%3E%3Cstop offset='1' stop-color='%23baa995' stop-opacity='.75'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e9e3da'/%3E%3Cstop offset='1' stop-color='%23e9e3da' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='200' fill='url(%23b)'/%3E%3Cpath d='M275 0C245 38 190 56 118 58 70 60 30 40 0 14V0z' fill='%23fff' fill-opacity='.45'/%3E%3Cpath d='M275 0C245 38 190 56 118 58 150 40 165 18 170 0z' fill='url(%23a)'/%3E%3C/svg%3E") top/100% 200px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 420' preserveAspectRatio='none'%3E%3Cpath d='M400 20C372 78 330 96 268 118 330 128 372 160 400 200z' fill='%23cdcac7' fill-opacity='.4'/%3E%3Cpath d='M400 285C350 312 330 360 215 420H400z' fill='%23baa995' fill-opacity='.38'/%3E%3Cpath d='M400 345C360 350 300 372 262 420H400z' fill='%23cec9c1' fill-opacity='.6'/%3E%3C/svg%3E") bottom/100% 420px no-repeat,var(--bg)}html{background:var(--bg)}body{background:none!important}
+#scene{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;column-gap:4px;padding:calc(env(safe-area-inset-top) + 10px) 0 16px 2px}#scene b{color:var(--g);font:700 calc(24px*var(--t))/1.35 var(--sans)}#scene span{font-weight:600;font-size:calc(15px*var(--t));color:var(--g);white-space:nowrap}#scene .ref{width:44px;height:44px;border:0;background:none;color:var(--g);padding:0}#scene p{grid-column:1/-1;margin:0;font-size:calc(13px*var(--t));color:var(--ink2)}#scene p:empty{display:none}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;max-width:700px;margin:0 auto;background:#fff;box-shadow:0 6px 26px rgba(70,60,48,.16);border-radius:32px;display:flex;justify-content:center;padding:8px 8px 7px}
+nav a{position:relative;flex:1;text-align:center;text-decoration:none;color:#5f5952;font-size:calc(12.5px*var(--t));line-height:1.3;padding:0 0 2px;white-space:nowrap}nav a+a::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--line)}nav svg{margin:0 auto 2px;width:25px;height:25px;border-radius:99px;box-sizing:content-box;padding:4px 14px}nav a.on{color:var(--g);font-weight:700}nav a.on svg{background:#e9e2d8;color:var(--g)}nav a.on:first-child svg path{fill:currentColor}nav .n{position:absolute;top:0;left:calc(50% + 8px)}
+.n{display:inline-block;min-width:21px;padding:0 6px;border-radius:11px;background:var(--co);background:#284664;color:#fff;font-size:calc(12px*var(--t));line-height:1.75;font-weight:700;text-align:center}
+h2{font:700 calc(17px*var(--t))/1.35 var(--sans);margin:32px 0 12px}h2:first-child{margin-top:6px}
+.card{display:block;width:100%;text-align:left;background:rgba(255,255,255,.96);border:0;border-radius:24px;box-shadow:var(--sh);padding:16px 18px;margin:0 0 12px;color:inherit;text-decoration:none}
+.row{display:flex;align-items:center;gap:8px}.row>.g{flex:1;min-width:0}.row.wrap>.g{flex:1 1 auto}.wrap{flex-wrap:wrap}
+.t{font-weight:700}.s{color:var(--sub);font-size:calc(13px*var(--t))}.p{white-space:pre-wrap}.cut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink2);margin-top:3px}
+.tag{display:inline-block;font-size:calc(12px*var(--t));line-height:1.3;padding:4px 10px;border-radius:99px;background:var(--chip);color:var(--ink2);white-space:nowrap;font-weight:600}
+.tag.new{background:#efeae3;color:#284664}.tag.wait{background:var(--ambbg);color:var(--amb)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--redbg);color:var(--red)}.tag.msg{background:var(--bluebg);color:var(--blue)}
+.btn{display:block;width:100%;border:0;border-radius:99px;padding:15px;min-height:50px;background:var(--g);color:#fff;font-weight:700;margin-top:12px;text-align:center;text-decoration:none}.btn.w{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px #cec9c1}.btn.r{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #efc4bc}.btn:disabled{opacity:.55}
+.btns{display:flex;gap:10px}.btns .btn{flex:1;padding:14px 6px}
+.sm{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px #cec9c1;color:var(--g);font-weight:700;border-radius:16px;padding:8px 14px;min-height:44px;white-space:nowrap}
+.write{display:grid;grid-template-columns:1fr 1fr;gap:12px}.write a{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px;text-decoration:none;color:var(--ink);font-weight:700;min-height:96px}.write a small{display:block;font-weight:400;color:var(--sub);font-size:calc(12.5px*var(--t));margin-top:2px}.write a:first-child{grid-column:1/-1;background:var(--g);color:#fff}.write a:first-child small{color:#efeae3}
+label{display:block;font-weight:700;margin:18px 0 7px}label i{font-style:normal;font-weight:400;color:var(--sub);font-size:calc(13px*var(--t))}
+input,textarea,select{width:100%;border:1.5px solid var(--inp);border-radius:16px;padding:12px 15px;background:#fff;min-height:48px;font-size:calc(16px*var(--t))}textarea{min-height:120px;line-height:1.6;resize:vertical}::placeholder{color:#756e66}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--ring);border-color:#8f8880}button:focus-visible,a:focus-visible{outline:3px solid #8f8880;outline-offset:2px}
+.err{color:var(--red);margin:12px 0 0;font-weight:600}.err:empty{margin:0}.empty{color:var(--sub);padding:26px 0;text-align:center}
+.sum{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:22px;box-shadow:var(--sh);margin:0;padding:14px 4px}.sum a{padding:2px 6px;text-align:center;text-decoration:none;color:var(--sub);font-size:calc(13px*var(--t))}.sum a+a{border-left:1px solid var(--line)}.sum b{display:block;font:700 calc(25px*var(--t))/1.2 var(--sans);color:var(--ink)}.sum .hot b{color:#284664}
+dl{margin:0}dt{color:var(--sub);font-size:calc(13px*var(--t));margin-top:14px}dt:first-child{margin-top:0}dd{margin:2px 0 0;white-space:pre-wrap}
+.talk{border-radius:18px 18px 18px 5px;padding:11px 16px;margin:0 30px 10px 0;background:var(--chip)}.talk.pastor{background:#efeae3;border-radius:18px 18px 5px 18px;margin:0 0 10px 30px}.talk .s{font-size:calc(12.5px*var(--t))}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.note{background:var(--ambbg);color:#284664;border-radius:16px;padding:13px 16px;margin:0 0 14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(108px + env(safe-area-inset-bottom));background:#22384f;color:#fff;border-radius:99px;padding:12px 22px;display:none;z-index:30;max-width:90vw;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh)}td,th{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:calc(14px*var(--t));vertical-align:top}th{font-size:calc(12.5px*var(--t));color:var(--sub);font-weight:600}tr:last-child td{border:0}td:first-child,th:first-child{padding-left:18px}td a{color:var(--blue);font-weight:700}td:first-child .t,td.t,th{white-space:nowrap}
+.ver{color:#756e66;font-size:calc(12px*var(--t));text-align:center;margin-top:28px}.login{max-width:420px;margin:0 auto;padding-top:4vh}
+/* 요일 */
+.wk{background:rgba(255,255,255,.95);border-radius:28px;box-shadow:var(--sh);padding:12px 10px 14px;margin:0 0 16px}.wk .wknav{margin:0 0 10px}.yr{position:relative}.wknav .yr b{font-weight:700;font-size:calc(16px*var(--c));color:var(--g)}.wknav .yr{display:flex;align-items:center;gap:10px}.yr::before,.yr::after{content:'';flex:1;height:1px;background:#cec9c1}
+.wins{display:grid;grid-template-columns:repeat(6,1fr)}.wins button{border:0;background:none;padding:6px 0 4px;min-height:80px;text-align:center;line-height:1.25;color:var(--ink);font-size:calc(13px*var(--t));border-radius:16px}.wins .dot{margin:5px auto}.wins button:disabled{color:#756e66}.wins button:disabled .dot{background:#f1f0ee;color:#756e66}.wins button[aria-current]{font-weight:700;color:var(--g)}.wins button{display:flex;flex-direction:column;align-items:center;min-width:0}.wins .dot{flex:none;align-content:center;line-height:1.1}.dot small{display:block;font-size:calc(11px*var(--t));font-weight:600;line-height:1.15}
+.dot{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f4f1ec;font-weight:700;font-size:calc(15px*var(--t));color:var(--ink)}.dot.lit{background:#efeae3;color:#284664}.dot.on{background:#284664;color:#fff}.dot svg{position:absolute;right:-7px;bottom:-5px}.dot.seen{background:#cec9c1}.dot.on{background:#284664}.dot.td{box-shadow:inset 0 0 0 2px #284664}.bg{width:17px;height:17px;border:2px solid #fff;border-radius:50%;box-sizing:content-box;fill:#8f8880}.bg path{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.bg.ok{fill:#284664}.bg.cm{fill:#c23a2b}.bg .w{fill:#fff;stroke:none}.dot .cm{top:-6px;bottom:auto}.lg{display:flex;justify-content:center;gap:16px;margin:10px 0 0;font-size:calc(12px*var(--t));color:var(--sub)}.lg span{display:flex;align-items:center;gap:3px}
+.wr{padding:8px 10px 10px}.wl{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:48px;padding:0 8px;color:inherit;text-decoration:none}.ct{margin-left:auto;display:flex;gap:9px;font-size:calc(13px*var(--t));color:var(--sub)}.ct b{color:var(--ink)}.mini{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2px}.mini>*{display:grid;place-items:center;min-height:62px;border-radius:16px;text-decoration:none}.mini a:active{background:#f4f1ec}.mini .dot,.wins .dot{width:46px;height:46px;font-size:calc(16px*var(--t))}.wins .dot{margin:8px 0 4px;font-size:calc(17px*var(--t))}.wins .dot.on{width:54px;height:54px;margin:4px 0 0;box-shadow:0 5px 14px rgba(40,70,100,.28)}@media(min-width:560px){.wins .dot{width:56px;height:56px}.wins .dot.on{width:66px;height:66px;margin-top:3px}}.mini .dot svg,.wins .dot svg{right:-5px}.lock{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--sub);font-size:calc(12.5px*var(--t));margin:14px 0 0}.lock svg{width:17px;height:17px;flex:none}
+.wknav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px}.wknav span{flex:1;text-align:center;font-weight:700;font-size:calc(14px*var(--c));white-space:nowrap}.wknav .sm{border-radius:99px;box-shadow:none;background:#efeae3;font-weight:600;padding:8px 11px;font-size:calc(15px*var(--c))}.wknav i{display:block;font-style:normal;font-size:calc(12.5px*var(--t));font-weight:600;color:var(--sub);line-height:1.35}
+/* 쓰는 종이 */
+.paper{background:rgba(255,255,255,.96);border-radius:28px;box-shadow:var(--sh);padding:18px 18px 8px}.paper label{font:700 calc(17px*var(--t))/1.35 var(--sans);margin:0 0 4px}.paper textarea{border:0;border-radius:0;padding:0 2px;line-height:1.65;min-height:58px;field-sizing:content;max-height:60vh;background:none}.paper textarea:focus{outline:0}
+.go{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:62px;margin:18px 0 8px;padding:10px 48px;border:0;border-radius:99px;background:linear-gradient(100deg,#496a8b 0,#284664 45%,#284664 70%,#3b5d80 100%);color:#fff;font-size:calc(18px*var(--t));font-weight:700;line-height:1.3;text-decoration:none;box-shadow:0 8px 22px rgba(40,70,100,.26)}.go>svg{width:27px;height:27px;flex:none}.go>i{width:1px;height:28px;background:rgba(255,255,255,.45)}.go>svg:last-child{position:absolute;right:20px;width:24px;height:24px}.go:disabled{opacity:.65}.go+.btn{margin-top:10px}#df>.err{text-align:center}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px -6px 6px 0}.paper .ph label{margin:0}.am{position:relative;flex:none}.amb{border:0;border-radius:99px;background:#efeae3;color:var(--g);font-weight:700;font-size:calc(14px*var(--t));min-height:44px;padding:0 16px;white-space:nowrap}.aml{position:absolute;right:0;top:50px;z-index:4;min-width:150px;padding:6px;border-radius:18px;background:#fff;box-shadow:0 10px 34px rgba(40,70,100,.24)}.aml button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--g);font-weight:600;text-align:left}.aml button:active,.aml button:hover{background:#efeae3}.aml svg{width:22px;height:22px;flex:none}
+.tm,.wrt,#dfl{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tm>svg,.wrt>svg{width:23px;height:23px;flex:none;color:var(--g)}.wrt{align-items:flex-start;padding:10px 0}.wrt>svg{margin-top:2px}.wrt textarea{flex:1;min-width:0}.paper .fl{flex:1;margin:0}#dfl{padding:3px 0}.paper .fl svg{width:23px;height:23px;margin-right:4px}.paper .fadd{font-weight:600}.tm label,.paper .tm label{flex:none;font:600 calc(14px*var(--t)) var(--sans);color:var(--g);margin:0 6px 0 2px}.tm input{flex:1;min-width:0;border:0;padding:4px 0;min-height:44px;background:none}#dfl+.tm{border-bottom:0}.tl{font-size:calc(13px*var(--t));font-weight:600;color:var(--g);margin:2px 0}.lt{margin-top:10px}
+.visit,.meet,.iv{--k:#efeae3;--ki:#284664;--kl:#efeae3}.approval,.patient,.memo{--k:#cec9c1;--ki:#284664;--kl:#dcd6cd}
+.sheet{border-radius:24px;background:#fff;box-shadow:var(--sh);margin:0 0 16px;overflow:hidden}.sheet h3{margin:0;font:700 calc(16px*var(--t))/1.3 var(--sans);background:var(--k);color:var(--ki);padding:0 6px 0 16px;display:flex;align-items:center;gap:8px;min-height:44px}.sheet h3 svg{width:21px;height:21px;flex:none}.sheet h3 span{flex:1}.sheet h3 button{border:0;background:none;color:inherit;min-height:44px;padding:0 12px;font:600 calc(13px*var(--t)) Pretendard,sans-serif}
+.ln{display:grid;grid-template-columns:86px minmax(0,1fr);border-top:1px solid var(--kl)}.sheet h3+.ln{border-top:0}.ln>:first-child{padding:13px 4px 13px 17px;margin:0;font-size:calc(14px*var(--t));font-weight:600;color:var(--ki);border-right:1px solid var(--kl)}.ln>:last-child{padding:12px 15px;white-space:pre-wrap;min-width:0}.ln .in{padding:0!important}.ln input,.ln textarea,.ln select{border:0;border-radius:0;min-height:46px;display:block;padding:12px 15px}.ln textarea{min-height:96px}.ln :is(input,textarea,select):focus{outline:0;background:#fcfbf9}.ln .two{display:flex;align-items:center}.ln .two>span{padding-left:15px;white-space:nowrap}.ln .two input{flex:1;min-width:0}
+.fl{display:grid;gap:6px;justify-items:start}.paper .fl{margin:4px 0 8px}.ln .fl{padding:6px 10px}.fl i{font-style:normal;color:var(--sub);font-size:calc(12px*var(--t));white-space:nowrap}.fi{display:flex;align-items:center;max-width:100%;background:#f4f1ec;border-radius:12px;padding-left:12px;font-size:calc(14px*var(--t))}.fi span,.fv span{min-width:0;overflow-wrap:anywhere}.fi button{flex:none;border:0;background:none;width:44px;height:40px;font-size:calc(20px*var(--t));color:var(--sub)}
+.fadd,.ln .fadd,.paper .fadd{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 6px 0 0;border:0;font:600 calc(14px*var(--t)) var(--sans);color:var(--g);cursor:pointer}.fl svg{width:19px;height:19px;flex:none}.fadd:focus-within{outline:3px solid var(--ring);border-radius:10px}.vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;overflow:hidden}
+.fv{display:flex;align-items:center;gap:7px;max-width:100%;text-align:left;border:0;border-radius:12px;background:#efeae3;color:var(--g);font-weight:600;font-size:calc(14px*var(--t));min-height:44px;padding:6px 14px 6px 10px}.card .fl{margin-top:10px}
+#view{position:fixed;inset:0;z-index:20;background:#fcfbf9;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.vh1{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 18px}.vh1 b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vh1 button{border:0;background:none;width:48px;height:48px;font-size:calc(28px*var(--t));color:var(--g)}.vb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px 18px;gap:12px}.vb img{max-width:100%;min-height:0;flex:0 1 auto;object-fit:contain;border-radius:12px}.vb .btns{width:100%;max-width:420px}
+.t small,h2 small{font-size:calc(12px*var(--t));font-weight:500;color:var(--sub)}.fh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px}
+.mks,.sheet h3 .mks{flex:none;display:flex;align-items:center;margin:-7px -8px -7px 0}.sheet h3 .mks{margin-right:0}.mk,.sheet h3 .mk{flex:none;position:relative;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;color:var(--g)}.mk svg,.sheet h3 .mk svg{width:25px;height:25px}.mk.lit svg{fill:var(--g);stroke:#fff}.mk.lit circle{stroke:var(--g)}.mk:disabled{opacity:.45}.mk i{position:absolute;top:4px;right:2px;min-width:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font:700 calc(11px*var(--t))/1.55 var(--sans);text-align:center}
+.cbx:empty{display:none}.cbx{margin-top:12px}.sheet .cbx{margin:0;padding:12px 14px 4px;border-top:1px solid var(--kl)}.cbx .talk{padding:9px 14px;margin-bottom:8px;font-size:calc(14px*var(--t))}.cf{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px}.cf textarea{flex:1;min-width:0;min-height:76px;border-radius:14px}
+.exc{position:relative}.exa{display:block;color:inherit;text-decoration:none}.exc .mks{justify-content:flex-end;margin:0 -8px -8px 0}
+
+.nw{font-size:calc(11px*var(--t));font-weight:700;line-height:1;color:var(--g);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 16px;border-radius:99px;background:#ebe5dc;box-shadow:inset 0 0 0 1.5px #fff,0 3px 12px rgba(70,60,48,.07)}.seg a{position:relative;display:grid;place-items:center;min-height:48px;border-radius:99px;color:var(--g);font-weight:600;font-size:calc(15px*var(--t));text-decoration:none}.seg a[aria-current]{background:linear-gradient(100deg,#284664,#36587a);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(40,70,100,.25)}.seg a:not([aria-current])+a:not([aria-current])::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#a89d8f}
+.pp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 14px}.pp a:first-child{grid-row:1/span var(--r,1);border-radius:22px}.pp a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:44px;padding:0 2px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink2);font-weight:600;font-size:calc(14px*var(--t));text-decoration:none}.pp em+*{margin:0}.pp a[aria-current]{background:var(--g);color:#fff;box-shadow:none}
+em{font-style:normal}.pr em{flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-width:calc(32px*var(--e));min-height:calc(32px*var(--e));line-height:1.1;padding:0 5px;border-radius:9px;background:var(--g);color:#fff;font-size:calc(15px*var(--t));font-weight:700;text-align:center;white-space:nowrap}
+.ti{margin:8px 2px 0}.ti small{font-size:calc(13px*var(--t));margin-left:4px}.diary{padding:4px 14px 4px 8px;margin-top:14px}
+.dy{display:grid;grid-template-columns:calc(46px*var(--e)) minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.dy:first-child{border:0}.dc{text-align:center;position:relative}.dc,.dc b,.wknav span,.ti small{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}.dc b{display:block;font-size:calc(22px*var(--t));line-height:1.2}.dc i{display:block;font-style:normal;font-size:calc(12px*var(--t));color:var(--sub);margin-bottom:4px}.dc .bg{display:inline-block;vertical-align:top}.dy.td .dc b{display:grid;place-items:center;width:calc(38px*var(--e));height:calc(38px*var(--e));line-height:1;margin:0 auto 2px;border-radius:50%;background:var(--g);color:#fff;font-size:calc(18px*var(--t))}.db{min-width:0;padding-top:3px;border-left:2px solid #efeae3;padding-left:12px}.db .p{margin:0 0 6px}.db .fl{margin:6px 0}
+.dl{white-space:nowrap;color:var(--g);font-size:calc(13px*var(--t));font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.it{margin:7px 0 0;border-radius:14px;background:#f7f4f0;overflow:hidden}.it summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px 4px 11px;list-style:none;cursor:pointer;font-size:calc(14px*var(--t));line-height:1.4}.it summary::-webkit-details-marker{display:none}.it summary>svg,.li svg{width:20px;height:20px;flex:none;color:var(--g)}.it summary>span:not(.mks){flex:1;min-width:0}.it .mks{margin:-4px -8px -4px 0}.it .mk{width:40px}.it .sheet{margin:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}.it .sheet h3{display:none}.it .ln{grid-template-columns:72px minmax(0,1fr)}.it .ln>:first-child{padding-left:12px}.it .cbx{margin:0;padding:10px 10px 4px}.it .cbx .talk{margin-left:14px}.it .cbx .talk:not(.pastor){margin:0 14px 8px 0}.exb{background:#fff;border-top:1px solid var(--line);padding:12px}
+.hg{display:flex;gap:6px}.hg>b{flex:none}.hg>span{flex:1;min-width:0}
+.sch{--k:#efeae3;--ki:#284664;--kl:#efeae3}.sch.sheet .ln{grid-template-columns:calc(92px*var(--e)) minmax(0,1fr)}.sch .ln>:first-child{padding-right:8px}.sheet h3 small{font-weight:600;font-size:calc(13px*var(--t));margin-left:4px}
+.atv>span{white-space:nowrap}.it .atv>span{white-space:normal}.ln .atr{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:3px 10px 3px 15px!important}.atr>span{display:flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;min-width:0}.ln .atr input{flex:0 1 calc(40px*var(--e));width:calc(40px*var(--e));min-width:28px;min-height:38px;padding:4px 2px;margin:2px 0;text-align:center;border-radius:10px;background:#f4f1ec}
+.pr em.ed{background:#d6c9b8;color:var(--g)}.mg button i.ed{background:#e6dccf;border-color:#e6dccf}.kd{display:flex;justify-content:flex-end;gap:14px;margin:10px 4px -6px;font-size:calc(12.5px*var(--t));color:var(--ink2)}.kd span{display:flex;align-items:center;gap:5px}.kd i{width:13px;height:13px;border-radius:4px;background:var(--g)}.kd .ed{background:#d6c9b8}
+.sct td{vertical-align:middle}.sct td b{font-size:calc(16px*var(--t))}
+.set{margin-top:8px;border-top:1px solid var(--line)}.set summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;color:var(--g);font-size:calc(14px*var(--t));cursor:pointer}.dys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.dys label{margin:0;position:relative}.dys input{position:absolute;opacity:0;width:100%;height:100%;min-height:0;margin:0}.dys span{display:grid;place-items:center;min-height:44px;border-radius:12px;background:#f4f1ec}.dys input:checked+span{background:var(--g);color:#fff}.dys input:focus-visible+span{outline:3px solid var(--ring)}
+.li{display:flex;gap:8px;padding:5px 0;color:inherit;text-decoration:none;font-size:calc(14px*var(--t));line-height:1.45}
+.pr{display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 0;color:inherit;text-decoration:none}.pr>span{flex:1;min-width:0;font-size:calc(14px*var(--t));line-height:1.45}.pr .bg{flex:none;margin-left:-6px}.c1,.c2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}.c2{-webkit-line-clamp:2}.cc{display:block;font-size:calc(12.5px*var(--t));font-weight:600;color:var(--g)}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#fff;border-radius:22px;box-shadow:var(--sh);padding:10px 4px;margin:14px -10px 0}.mg .wd{font-style:normal;text-align:center;font-size:calc(12px*var(--t));color:var(--sub);padding:2px 0 6px}.mg button{border:0;border-top:1px solid var(--line);background:none;min-height:62px;padding:5px 1.5px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink)}.mg button:disabled{color:#756e66}.mg button b{white-space:nowrap;overflow-wrap:normal;font-size:calc(14px*var(--t));line-height:1;display:grid;place-items:center;width:calc(24px*var(--e));height:calc(24px*var(--e));border-radius:50%;font-weight:500}.mg .has b{font-weight:700}.mg .td b{background:var(--g);color:#fff}.mg button span{display:flex;flex-direction:column;gap:3px;width:100%}.mg button i{font-style:normal;font-size:calc(10.5px*var(--c));line-height:1.28;letter-spacing:-.04em;text-align:left;flex:none;padding:2px 3px 0;border-bottom:2px solid #f3f0eb;border-radius:5px;background:#f3f0eb;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;word-break:break-all}.mg button em{color:var(--g);font-weight:800}.mg button u{text-decoration:none;font-size:calc(10.5px*var(--c));color:var(--sub)}
+
+.figs{display:flex;justify-content:center;gap:16px;margin:0 0 16px;font-size:calc(13px*var(--t));color:var(--sub)}.figs b{color:var(--g)}
+@media print{header,nav,.noprint,#toast,#demo{display:none!important}main{padding:0;max-width:none}body{background:#fff;font-size:12pt}.sheet,.dy{break-inside:avoid}.card,.sheet{box-shadow:none;border:1px solid #ccc}}
+@media(max-width:360px){.mini .dot,.wins .dot{width:42px;height:42px}main{padding-inline:14px}}
+</style></head><body>
+<header><button id="back" hidden aria-label="뒤로">‹ 뒤로</button><h1 id="ttl">업무보고</h1><button id="ref" class="ref" hidden aria-label="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9"/><path d="M19.5 4v5h-5"/></svg></button></header>
+<main id="app"><p class="empty">여는 중…</p></main><nav id="nav" hidden></nav><div id="toast" role="status"></div>
+<script>
+(function(){'use strict';
+/* 폰의 '큰 글씨' 설정은 글자만 키우고 상자는 그대로 두어 글자가 잘림. 실제 배율을 재서 글자는 1.3배까지만 키우고 상자(--e)도 같이 키움 */
+function fit(){var p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;font-size:100px;line-height:1;width:900px;top:0;left:0';p.textContent='가';document.body.appendChild(p);var z=p.offsetHeight/100||1;p.remove();var e=Math.min(z,1.3),r=document.documentElement.style;r.setProperty('--e',Math.max(1,e));r.setProperty('--t',e/z);r.setProperty('--c',Math.min(z,1.1)/z)}
+fit();addEventListener('resize',fit);addEventListener('pageshow',fit);document.addEventListener('visibilitychange',fit);
+/*DEMO*/var DEMO=null;/*END*/
+var VER='업무보고 v27';
+/* ===== 보고 종류와 적는 칸 ===== */
+var K={
+ daily:{n:'매일 보고',d:'오늘 한 일, 내일 할 일',f:[['done','오늘 한 일','ta',1],['next','내일 할 일','ta'],['note','목사님께 드릴 말씀','ta']]},
+ visit:{n:'심방 보고',d:'만난 성도, 나눈 내용',f:[['who','심방한 성도','in',1],['vkind','종류',['가정 심방','병원 심방','사업장 심방','전화 심방','새가족 심방','장례·위로','기타']],['place','장소','in'],['with','함께 간 사람','in'],['content','나눈 내용','ta',1],['pray','기도 제목','ta'],['follow','다음에 필요한 일',['없음','다시 심방 필요','목사님 심방 요청']]]},
+ approval:{n:'결재 요청',d:'지출, 휴가, 구매, 행사',f:[['subject','제목','in',1],['atype','구분',['지출','구매','휴가','행사·일정','기타']],['amount','금액 (원)','num'],['need','필요한 날짜','date'],['content','내용','ta',1]]},
+ patient:{n:'환우',d:'입원, 수술, 회복 상황',f:[['who','성함','in',1],['state','상태',['입원 중','수술 예정','수술 후 회복 중','호전','위중','통원·자택 요양','퇴원']],['place','병원과 병실','in'],['content','지금 상황','ta',1],['pray','기도 제목','ta']]},
+ etc:{n:'기타 보고',d:'시설, 행사, 그 밖의 일',f:[['subject','제목','in',1],['content','내용','ta',1]]},
+ order:{n:'지시',f:[['subject','지시 내용','ta',1],['due','언제까지','date']]}};
+var ST={wait:['결재 대기','wait'],ok:['승인','ok'],no:['반려','no'],more:['보완 요청','wait']};
+var OST={'new':['아직 확인 안 함','wait'],ok:['확인함','msg'],done:['완료','ok']};
+
+/* ===== 도우미 ===== */
+var $=function(i){return document.getElementById(i)},app=$('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null}
+function kst(d){return new Date((d?Date.parse(d):Date.now()+(DEMO?DEMO.off:0))+324e5).toISOString()}
+function today(){return kst().slice(0,10)}
+function dayStr(d){if(!/^\d{4}-\d\d-\d\d$/.test(d||''))return d||'';var x=new Date(d+'T00:00:00Z');return (x.getUTCMonth()+1)+'월 '+x.getUTCDate()+'일 ('+'일월화수목금토'[x.getUTCDay()]+')'}
+function when(t){if(!t)return '';var k=kst(t);return (k.slice(0,10)===today()?'오늘 ':dayStr(k.slice(0,10))+' ')+k.slice(11,16)}
+function addDay(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function hours(m){m=+m||0;return m?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):''}
+function rnd(n,cs){cs=cs||'abcdefghjkmnpqrstuvwxyz23456789';var a=new Uint32Array(n),s='';crypto.getRandomValues(a);for(var i=0;i<n;i++)s+=cs[a[i]%cs.length];return s}
+var tt;function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(tt);tt=setTimeout(function(){$('toast').style.display='none'},2600)}
+function tag(a){return '<span class="tag '+a[1]+'">'+esc(a[0])+'</span>'}
+function badge(n){return n?'<span class="n">'+n+'</span>':''}
+
+/* ===== 주소에 실려 온 연결 정보 ===== */
+var Q=new URLSearchParams(location.search),cfg=null,setupKey='';
+try{cfg=JSON.parse(ls('rp_cfg')||'null')}catch(e){}
+if(!cfg)try{var f=Q.get('f');if(f){var j=JSON.parse(decodeURIComponent(escape(atob(f.replace(/-/g,'+').replace(/_/g,'/')))));if(j.a&&j.p){cfg={a:String(j.a),p:String(j.p)};if(j.e&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))cfg.e=j.e;ls('rp_cfg',JSON.stringify(cfg))}}}catch(e){cfg=null}
+if(/^#setup=/.test(location.hash)){setupKey=location.hash.slice(7);history.replaceState(null,'',location.pathname+location.search)}
+var FS,IT,SR;
+if(DEMO)cfg={a:'',p:'x'};
+if(cfg){var em=cfg.e;FS=(em?'http://'+em.host+':'+em.port:'https://firestore.googleapis.com')+'/v1/projects/'+cfg.p+'/databases/(default)/documents';
+ IT=(em?em.auth+'/':'https://')+'identitytoolkit.googleapis.com/v1/accounts:';SR=(em?em.auth+'/':'https://')+'securetoken.googleapis.com/v1/token'}
+function appLink(){var c={a:cfg.a,p:cfg.p};if(cfg.e)c.e=cfg.e;return location.origin+location.pathname+'?f='+btoa(JSON.stringify(c)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+
+/* ===== 서버와 주고받기 (평범한 웹 요청만 사용) ===== */
+function http(url,opt){var c=new AbortController(),to=setTimeout(function(){c.abort()},opt&&opt.ms||15000);opt=opt||{};opt.signal=c.signal;opt.cache='no-store';
+ return fetch(url,opt).then(function(r){return r.text().then(function(x){clearTimeout(to);var j=null;try{j=JSON.parse(x)}catch(e){}
+  if(!r.ok){var m=j&&(Array.isArray(j)?j[0]:j);var e=new Error((m&&m.error&&(m.error.message||m.error))||('HTTP '+r.status));e.st=r.status;throw e}return j})},
+  function(){clearTimeout(to);var e=new Error('net');e.st=0;throw e})}
+function why(e){var m=String(e&&e.message||'');
+ if(e&&e.say)return e.say;if(!e||e.st===0)return '인터넷 연결이 되지 않아 저장하거나 불러오지 못했습니다. 연결을 확인하고 다시 눌러 주세요.';
+ if(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(m))return '이름이나 비밀번호가 맞지 않습니다.';
+ if(/TOO_MANY/.test(m))return '여러 번 틀려서 잠시 잠겼습니다. 몇 분 뒤에 다시 해 주세요.';
+ if(/WEAK_PASSWORD/.test(m))return '비밀번호는 6자 이상이어야 합니다.';if(/EMAIL_EXISTS/.test(m))return '이미 계정이 있는 이메일입니다. 아래 로그인 화면에서 들어와 주세요.';
+ if(/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED|CONFIGURATION_NOT_FOUND/.test(m))return 'Firebase에서 "이메일/비밀번호" 로그인이 아직 켜져 있지 않습니다.';
+ if(e.st===429||/Quota|RESOURCE_EXHAUSTED/i.test(m))return '오늘 무료 사용량을 모두 썼습니다. 오후 5시쯤 다시 풀립니다.';
+ if(e.st===403)return '권한이 없습니다. 그사이 목사님이 확인하셨거나, 계정 사용이 중지되었을 수 있습니다. 새로고침해 주세요.';
+ if(e.st===409||/precondition|does not match|FAILED_PRECONDITION/i.test(m))return '그사이 다른 곳에서 내용이 바뀌었습니다. 새로고침한 뒤 다시 해 주세요.';
+ return '처리하지 못했습니다. 다시 시도해 주세요. ('+m.slice(0,80)+')'}
+var S=null;try{S=JSON.parse(ls('rp_ses')||'null')}catch(e){}
+function keep(r){S={uid:r.localId||r.user_id||(S&&S.uid),rt:r.refreshToken||r.refresh_token,tk:r.idToken||r.id_token,ex:Date.now()+(+(r.expiresIn||r.expires_in||3600)-120)*1000};ls('rp_ses',JSON.stringify(S))}
+function post(url,b){return http(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
+function acct(op,b){return post(IT+op+'?key='+cfg.a,b)}
+var refr=null;
+function token(){if(!S)return Promise.reject(new Error('no'));if(S.tk&&Date.now()<S.ex)return Promise.resolve(S.tk);
+ if(!refr)refr=http(SR+'?key='+cfg.a,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(S.rt)})
+ .then(function(r){keep(r);refr=null;return S.tk},function(e){refr=null;if(e.st===400){logout();e.say='다시 로그인해 주세요.'}throw e});return refr}
+function dec(v){if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;if('integerValue' in v)return +v.integerValue;if('doubleValue' in v)return v.doubleValue;
+ if('timestampValue' in v)return v.timestampValue;if('mapValue' in v)return decO(v.mapValue.fields);if('arrayValue' in v)return (v.arrayValue.values||[]).map(dec);return null}
+function decO(f){var o={};Object.keys(f||{}).forEach(function(k){o[k]=dec(f[k])});return o}
+function enc(v){if(v==null)return{nullValue:null};if(typeof v==='boolean')return{booleanValue:v};if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+ if(Array.isArray(v))return{arrayValue:{values:v.map(enc)}};if(typeof v==='object')return{mapValue:{fields:encO(v)}};return{stringValue:String(v)}}
+function encO(o){var f={};Object.keys(o).forEach(function(k){f[k]=enc(o[k])});return f}
+function doc(d){var o=decO(d.fields);o.id=d.name.split('/').pop();o._u=d.updateTime;return o}
+function fire(method,path,body,noauth,ms){return (noauth?Promise.resolve(null):token()).then(function(t){var h={'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;return http(FS+path,{ms:ms,method:method,headers:h,body:body?JSON.stringify(body):undefined})})}
+function get(p,noauth){if(DEMO)return DEMO.get(p);return fire('GET','/'+p,null,noauth).then(doc,function(e){if(e.st===404)return null;throw e})}
+function full(p){return 'projects/'+cfg.p+'/databases/(default)/documents/'+p}
+/* o: set(바꿀 칸), now(서버 시각을 넣을 칸), push(답글), pre(그사이 안 바뀌었을 때만), create */
+function W(p,o){var w={update:{name:full(p),fields:encO(o.set||{})}};if(!o.create)w.updateMask={fieldPaths:Object.keys(o.set||{})};
+ w.currentDocument=o.create?{exists:false}:o.pre?{updateTime:o.pre}:{exists:true};var t=(o.now||[]).map(function(k){return{fieldPath:k,setToServerValue:'REQUEST_TIME'}});
+ if(o.push)t.push({fieldPath:'msgs',appendMissingElements:{values:[enc(o.push)]}});if(t.length)w.updateTransforms=t;return w}
+function commit(ws,tk){if(DEMO)return DEMO.commit(ws,dec);if(tk)return http(FS+':commit',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({writes:ws})});return fire('POST',':commit',{writes:ws})}
+function find(col,wh,order){if(DEMO)return DEMO.find(col,wh);var fs=wh.map(function(w){return{fieldFilter:{field:{fieldPath:w[0]},op:w[1],value:w[3]?{timestampValue:w[2]}:enc(w[2])}}});
+ var q={from:[{collectionId:col}]};if(fs.length)q.where=fs.length>1?{compositeFilter:{op:'AND',filters:fs}}:fs[0];if(order)q.orderBy=[{field:{fieldPath:order}}];
+ return fire('POST',':runQuery',{structuredQuery:q}).then(function(r){return (r||[]).filter(function(x){return x.document}).map(function(x){return doc(x.document)})})}
+
+/* ===== 사진과 파일 =====
+   추가 요금이 드는 저장소 대신 Firestore의 files에 나누어 담음(한 조각 700KB). 올린 사람과 담임목사만 읽을 수 있음.
+   보고에는 {id,name,type,size,n(조각 수)}만 적음. n이 없으면 아직 올리지 않은 파일이고 내용은 PF에 있음 */
+var PF={},FM={},busyF=0,PART=7e5,FMAX=5*1024*1024,FCNT=5;
+var CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 11-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/></svg>';
+function fsize(n){return n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB'}
+function dataUrl(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(b)})}
+/* 사진은 긴 쪽 1600px의 JPEG로 줄임. 줄이지 못하면 원래 파일 그대로 */
+function shrink(f){if(!/^image\//.test(f.type)||/gif|svg/.test(f.type))return Promise.resolve(f);
+ return dataUrl(f).then(function(u){return new Promise(function(ok){var m=new Image();m.onerror=function(){ok(f)};m.onload=function(){try{var k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);c.toBlob(function(b){ok(b&&(b.size<f.size||f.size>FMAX)?b:f)},'image/jpeg',.82)}catch(e){ok(f)}};m.src=u})},function(){return f})}
+function takeFiles(list,fs,done){busyF++;[].slice.call(fs).reduce(function(p,f){return p.then(function(){return shrink(f)}).then(function(b){
+  if(list.length>=FCNT)toast('파일은 한 곳에 '+FCNT+'개까지 붙일 수 있습니다');else if(b.size>FMAX)toast('5MB가 넘는 파일은 올릴 수 없습니다: '+f.name.slice(0,20));else if(!b.size)toast('빈 파일은 올릴 수 없습니다');
+  else{var id=rnd(20),nm=f.name.slice(-80)||'파일';if(b!==f)nm=nm.replace(/\.[^.]*$/,'')+'.jpg';PF[id]=b;list.push({id:id,name:nm,type:b.type||'',size:b.size})}
+ })},Promise.resolve()).then(function(){busyF--;done()},function(){busyF--;done()})}
+function keepFiles(l){return (l||[]).filter(function(f){return f.n||PF[f.id]})}
+function fbox(k,l){return '<div class="fl" data-k="'+k+'">'+l.map(function(f){return '<div class="fi"><span>'+esc(f.name)+' <i>'+fsize(f.size)+'</i></span><button type="button" data-fr="'+f.id+'" aria-label="'+esc(f.name)+' 빼기">×</button></div>'}).join('')+(l.length<FCNT?'<label class="fadd">'+CLIP+'사진·파일 붙이기<input type="file" multiple class="vh" data-fa="1"></label>':'')+'</div>'}
+function flist(l){return l&&l.length?'<div class="fl">'+l.map(function(f){FM[f.id]=f;return '<button type="button" class="fv" data-fv="'+esc(f.id)+'">'+CLIP+'<span>'+esc(f.name)+' <i>'+fsize(f.size)+'</i></span></button>'}).join('')+'</div>':''}
+function sendFiles(l,rid,pid){return l.reduce(function(p,f){return p.then(function(){if(f.n)return;var b=PF[f.id],n=Math.ceil(b.size/PART),q=Promise.resolve();if(DEMO){f.n=n;return}
+  for(var i=0;i<n;i++)(function(i){q=q.then(function(){return dataUrl(b.slice(i*PART,(i+1)*PART))}).then(function(u){var w=W('files/'+f.id+'_'+i,{create:1,now:['at'],set:{pid:pid,rid:rid}});w.update.fields.b={bytesValue:u.slice(u.indexOf(',')+1)};
+   return fire('POST',':commit',{writes:[w]},null,9e4).catch(function(e){if(e.st!==409)throw e})})})(i);
+  return q.then(function(){f.n=n})})},Promise.resolve())}
+function dropFiles(l){var ws=[];(l||[]).forEach(function(f){for(var i=0;i<f.n;i++)ws.push({'delete':full('files/'+f.id+'_'+i)})});return ws}
+function loadFile(f){if(PF[f.id])return Promise.resolve(PF[f.id]);var ps=[];for(var i=0;i<f.n;i++)ps.push(fire('GET','/files/'+f.id+'_'+i,null,null,9e4).then(function(d){var s=atob(d.fields.b.bytesValue),a=new Uint8Array(s.length);for(var k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return a}));
+ /* 문서가 이 앱 안에서 실행되지 않도록, 사진과 PDF가 아니면 내려받기 전용으로 취급 */
+ return Promise.all(ps).then(function(a){return PF[f.id]=new Blob(a,{type:/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(f.type)?f.type:'application/octet-stream'})})}
+var vurl='';
+function closeView(){var v=$('view');if(v)v.remove();if(vurl)URL.revokeObjectURL(vurl);vurl=''}
+function viewFile(f){closeView();var v=document.createElement('div');v.id='view';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',f.name);v.innerHTML='<div class="vh1"><b>'+esc(f.name)+'</b><button type="button" data-vx="1" aria-label="닫기">×</button></div><div class="vb">불러오는 중…</div>';document.body.appendChild(v);v.querySelector('button').focus();
+ loadFile(f).then(function(b){if(!v.isConnected)return;var safe=/^(image\/(jpeg|png|gif|webp)|application\/pdf)$/.test(f.type),t=safe?f.type:'application/octet-stream',bb=b.type===t?b:new Blob([b],{type:t}),img=/^image/.test(t);
+  return (img?dataUrl(bb):Promise.resolve('')).then(function(u){if(!v.isConnected)return;vurl=URL.createObjectURL(bb);var fo=null;try{fo=new File([bb],f.name,{type:t});if(!(navigator.canShare&&navigator.canShare({files:[fo]})))fo=null}catch(e){fo=null}
+   v.querySelector('.vb').innerHTML=(img?'<img alt="'+esc(f.name)+'" src="'+u+'">':'<p>'+fsize(f.size)+'</p>')+'<div class="btns"><a class="btn" download="'+esc(f.name)+'" href="'+vurl+'">'+(img?'저장':'파일 받기')+'</a>'+(fo?'<button class="btn w" type="button" data-vs="1">공유</button>':'')+'</div>';
+   var sb=v.querySelector('[data-vs]');if(sb)sb.onclick=function(){navigator.share({files:[fo]}).catch(function(){})}})}).catch(function(e){if(v.isConnected)v.querySelector('.vb').innerHTML='<p>'+(e&&e.st===404?'파일이 지워졌습니다.':esc(why(e)))+'</p>'})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-fv]');if(b){e.preventDefault();viewFile(FM[b.dataset.fv]);return}if(e.target.closest('[data-vx]')||e.target.id==='view')closeView()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeView()});
+
+/* ===== 자료 ===== */
+var ME=null,R={},A={},MEM=[],months={},patAll=false,maxUp='',boss=false,loadedAt=0;
+function put(ds){ds.forEach(function(d){R[d.id]=d;if(d.up&&Date.parse(d.up)>(Date.parse(maxUp)||0))maxUp=d.up})}
+function all(){return Object.keys(R).map(function(k){return R[k]})}
+function byAt(a,b){return a.day<b.day?1:a.day>b.day?-1:(a.at<b.at?1:-1)}
+function reps(){return all().filter(function(r){return r.kind!=='order'}).sort(byAt)}
+function orders(){return all().filter(function(r){return r.kind==='order'}).sort(byAt)}
+function loadMonth(ym){return find('reports',(boss?[]:[['pid','EQUAL',ME.pid]]).concat([['ym','EQUAL',ym]])).then(function(d){put(d);months[ym]=1})}
+function loadAll(){var ym=today().slice(0,7),p=[];
+ if(boss){p=[loadMonth(ym),find('reports',[['seen','EQUAL',false]]).then(put),find('reports',[['status','EQUAL','wait']]).then(put),find('reports',[['kind','EQUAL','order']]).then(put),loadAtt(today()),loadMem()]}
+ else{var m=['pid','EQUAL',ME.pid];p=[loadMonth(ym),find('reports',[m,['kind','EQUAL','order']]).then(put),find('reports',[m,['sseen','EQUAL',false]]).then(put)]}
+ var old=R;R={};var mm=months;months={};patAll=false;
+ return Promise.all(p).then(function(){loadedAt=Date.now()},function(e){R=Object.assign(old,R);months=Object.assign(mm,months);throw e})}
+function loadAtt(d){return get('attendance/'+d).then(function(x){A[d]=x||{people:{}}})}
+function loadMem(){return find('members',[]).then(function(d){MEM=d})}
+function attPeople(d){var p=A[d]&&A[d].people||{};return Object.keys(p).sort(function(a,b){return +a.slice(1)-+b.slice(1)}).map(function(k){return p[k]})}
+function staff(){var by={};MEM.forEach(function(m){if(m.role==='staff'&&(!by[m.pid]||m.active))by[m.pid]=m});return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){function g(m){return assoc(m)?0:edu(m)?1:2}return g(a)-g(b)||(+a.ord||99)-(+b.ord||99)||(a.name<b.name?-1:1)})}
+/* 바뀐 것만 가져오기 */
+var busyP=false,lastA=0;
+function poll(){if(!ME||busyP||document.hidden)return;busyP=true;var n=Date.now(),p;
+ if(n-loadedAt>36e5||!boss){if(!boss&&n-loadedAt<18e4){busyP=false;return}p=loadAll()}
+ else{p=find('reports',[['up','GREATER_THAN',maxUp||new Date(loadedAt).toISOString(),1]],'up').then(put);if(n-lastA>12e4){lastA=n;p=Promise.all([p,loadAtt(today())])}}
+ p.then(function(){busyP=false;if(live())render()},function(){busyP=false})}
+/* 글을 쓰는 중에는 화면을 다시 그리지 않음 */
+function live(){if(!ME||/^#(new|edit|acct|order|pw)/.test(hs()))return false;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;
+ if([].some.call(app.querySelectorAll('#df [data-t]'),function(t){return t.value}))return false;if(busyF||$('view')||app.querySelector('[data-fr],.cf'))return false;return ![].some.call(app.querySelectorAll('textarea'),function(t){return t.value.trim()})}
+setInterval(poll,25000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&ME){if(!boss)loadedAt=Math.min(loadedAt,Date.now()-175e3);poll()}});
+
+/* ===== 그림 ===== */
+var IC={in:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9.500h16M8.500 3v4M15.500 3v4M8.500 13h.1M12 13h.1M15.500 13h.1M8.500 16.500h.1M12 16.500h.1"/>',out:'<rect x="6" y="3.500" width="12" height="17" rx="2.500"/><path d="M10 9.500v5M12.500 12H21M18.500 9.500 21 12l-2.500 2.500"/>',pen:'<path d="M4.500 19.500 5.500 15 15.800 4.700a2 2 0 0 1 2.800 0l.7.7a2 2 0 0 1 0 2.800L9 18.500z"/><path d="m14 6.500 3.500 3.500"/>',up:'<path d="M12 14.500V3.500M8 7l4-3.800L16 7M8 10.500H6a2 2 0 0 0-2 2V18a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-5.500a2 2 0 0 0-2-2h-2"/>',next:'<path d="m9 5 7 7-7 7"/>',home:'<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/>',list:'<path d="M6 3.5h9l3.5 3.5v13.5h-12.5z"/><path d="M9 11h6.5M9 15h6.5"/>',orders:'<path d="M4.5 5h15v11h-8l-4.5 3.8V16H4.5z"/><path d="M8.5 9h7M8.5 12h4.5"/>',patients:'<path d="M12 20S4 15.3 4 9.7A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 20 9.7C20 15.3 12 20 12 20z"/>',more:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/>',
+ visit:'<path d="M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10"/><path d="M12 17.5s-3.3-1.9-3.3-4.1A1.750 1.750 0 0 1 12 12.5a1.750 1.750 0 0 1 3.3.9c0 2.2-3.3 4.1-3.3 4.1z"/>',meet:'<circle cx="12" cy="7" r="2.8"/><circle cx="5" cy="10" r="2.1"/><circle cx="19" cy="10" r="2.1"/><path d="M7 19c0-3.3 2-5.3 5-5.3s5 2 5 5.3zM2 17c0-2 1-3.4 3-3.4M22 17c0-2-1-3.4-3-3.4"/>',iv:'<path d="M3 5h11.5v8H9l-3 2.7V13H3z"/><path d="M17.5 9H21v8h-2.5v2.7L15.5 17H10v-1.5"/>',
+ approval:'<path d="M5 3.5h10l4 4V20.5H5z"/><path d="m8.5 13 2.5 2.5 4.5-5"/>',patient:'<path d="M12 20S4 15.3 4 9.7A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 20 9.7C20 15.3 12 20 12 20z"/><path d="M6 12h3l1.5-2.5 2.5 4.5 1.3-2H18"/>',sch:'<path d="M12 6.500C10 5 7 4.500 3.500 4.500V18c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>',memo:'<path d="M4.5 5h9M4.5 10h6M4.5 15h4"/><path d="m11 19 .7-3.2L18.5 9l2.5 2.5-6.800 6.800z"/>'};
+function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+IC[n]+'</svg>'}
+/* 요일 동그라미. 올림=화살표, 목사님 확인=체크, 댓글=빨간 말풍선 */
+var ST_={up:'<svg class="bg up" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M8 11.6V4.8M5 7.6l3-3 3 3"/></svg>',ok:'<svg class="bg ok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="m4.6 8.3 2.3 2.3 4.5-4.9"/></svg>',cm:'<svg class="bg cm" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M8 4.200v4.600M8 11.500v.1"/></svg>'};
+function win(i,r,sel,num,td){return '<span class="dot'+(r?' lit':'')+(r&&r.seen?' seen':'')+(sel?' on':'')+(td?' td':'')+'">'+(num||'화수목금토일'[i])+(td&&num?'<small>오늘</small>':'')+(r?ST_[r.seen?'ok':'up']+((r.msgs||[]).length?ST_.cm:''):'')+'</span>'}
+function stTxt(r){return r?(r.seen?', 목사님 확인':', 올림')+((r.msgs||[]).length?', 댓글 '+r.msgs.length:''):''}
+function legend(){return '<p class="lg" aria-hidden="true"><span>'+ST_.up+'올림</span><span>'+ST_.ok+'확인</span><span>'+ST_.cm+'댓글</span></p>'}
+function scene(name,date,sub){return '<div id="scene"><b>'+esc(name)+'</b><span>'+esc(date)+'</span><button class="ref" aria-label="새로고침">'+$('ref').innerHTML+'</button><p>'+esc(sub||'')+'</p></div>'}
+
+function lock(){return '<p class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>'+(boss?'담임목사님만 볼 수 있는 화면입니다':'이 보고는 나와 담임목사님만 볼 수 있습니다')+'</p>'}
+
+/* ===== 화면 틀 ===== */
+function head(t,back,hero){document.body.classList.toggle('hero',!!hero);$('ttl').textContent=t;$('back').hidden=!back;$('ref').hidden=!ME||!!back;document.title=t}
+$('back').onclick=function(){if(depth>0){back()}else go('home')};
+document.addEventListener('click',function(e){var b=e.target.closest('.ref');if(!b||b.disabled)return;b.disabled=true;loadAll().then(function(){render();toast('새로 불러왔습니다')},function(e){toast(why(e))}).then(function(){b.disabled=false})});
+var depth=0;
+function hs(){return DEMO?DEMO.h:location.hash}
+function back(){if(DEMO)DEMO.back();else history.back()}
+function go(h,rep){if(DEMO){DEMO.go(h,rep);return}if(rep){location.replace('#'+h)}else location.hash=h}
+window.addEventListener('hashchange',function(){depth++;closeView();window.scrollTo(0,0);if(ME)render()});
+function counts(){var x={fresh:0,wait:0,ord:0,un:0,open:0};all().forEach(function(r){
+ if(r.kind==='order'){if(r.status!=='done')x.open++;if(!r.seen)x.ord++;if(!r.sseen)x.un++}
+ else{if(!r.seen)x.fresh++;if(r.status==='wait')x.wait++;if(!r.sseen)x.un++}});return x}
+function nav(tab){var c=counts(),t=boss?[['home','오늘',0],['list','보고함',c.fresh],['orders','지시',c.ord],['patients','환우',0],['more','더보기',0]]
+ :[['home','홈',0],['list','내 보고',reps().filter(function(r){return !r.sseen}).length],['orders','받은 지시',orders().filter(function(r){return r.status==='new'||!r.sseen}).length],['more','내 정보',0]];
+ $('nav').hidden=false;$('nav').innerHTML=t.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===tab?'on':'')+'">'+ic(x[0])+x[1]+badge(x[2])+'</a>'}).join('');
+ try{var n=boss?c.fresh+c.ord:c.un;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(function(){})}catch(e){}}
+function act(btn,p,done){if(btn){if(btn.disabled)return;btn.disabled=true}var old=btn&&btn.innerHTML;if(btn)btn.textContent='저장하는 중…';
+ return p().then(done,function(e){if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old}var x=$('err');if(x){x.textContent=why(e);x.scrollIntoView({block:'center'})}else toast(why(e))})}
+function on(sel,fn){[].forEach.call(app.querySelectorAll(sel),function(b){b.onclick=function(e){e.preventDefault();fn(b,e)}})}
+function title(r){var d=r.data||{};if(r.kind==='daily'&&d.v===2){var n=cnt(d);return [n[0]?'심방 '+n[0]+'건':'',n[1]?'회의 '+n[1]+'건':'',n[2]?'면담 '+n[2]+'건':'',n[3]?'비고':'',n[4]?'주일학교 보고서':''].filter(Boolean).join(' · ')||d.free||'사진·파일'}if(r.kind==='daily')return d.done;if(r.kind==='order')return d.subject;if(r.kind==='visit'||r.kind==='patient')return d.who+' · '+(d.vkind||d.state||'');return d.subject}
+function body(r){var d=r.data||{};if(d.v===2)return (d.items||[]).length?d.free:'';return r.kind==='daily'||r.kind==='order'?'':(d.content||'')}
+function tags(r){var h='';if(r.kind==='order')h+=tag(OST[r.status]||OST['new']);else{if(boss&&!r.seen)h+=tag(['새 보고','new']);if(ST[r.status])h+=tag(ST[r.status]);if(!boss&&r.seen&&r.status==='none')h+=tag(['목사님 확인','ok'])}
+ if(boss&&r.kind==='order'&&!r.seen)h+=' '+tag(['새 소식','new']);if(!boss&&!r.sseen)h+=' '+tag([r.kind==='order'?'새 지시·답글':'새 댓글','no']);
+ if(r.data.files&&r.data.files.length)h+=' '+tag(['파일 '+r.data.files.length,'']);if(r.msgs&&r.msgs.length)h+=' '+tag(['답글 '+r.msgs.length,'msg']);return h}
+function item(r,noday){return '<a class="card" href="#r/'+esc(r.id)+'"><div class="row wrap"><span class="t g">'+(boss?esc(r.name)+' <span class="s">'+esc(K[r.kind].n)+'</span>':esc(K[r.kind].n))+'</span>'+tags(r)+'</div>'+
+ '<div class="cut p">'+esc(title(r))+(r.kind==='approval'&&r.data.amount?' · '+esc(won(r.data.amount)):'')+'</div>'+(body(r)?'<div class="cut p s">'+esc(body(r))+'</div>':'')+
+ '<div class="s">'+(noday?'':esc(dayStr(r.day))+' · ')+(r.kind==='order'?(r.data.due?esc(dayStr(r.data.due))+'까지':'기한 없음'):esc(when(r.at)))+'</div></a>'}
+function won(v){var n=Number(String(v).replace(/[^\d]/g,''));return n?n.toLocaleString('ko-KR')+'원':String(v)}
+function group(rs){var h='',d='';rs.forEach(function(r){if(r.day!==d){d=r.day;h+='<h2>'+(d===today()?'오늘 · ':'')+esc(dayStr(d))+'</h2>'}h+=item(r,1)});return h}
+
+/* ===== 보고사항마다 확인과 댓글 =====
+   okm: {칸: 확인했을 때의 내용 표시}. 직원이 그 칸을 고치면 표시가 달라져 확인이 저절로 풀림. 모두 확인하면 보고 전체가 확인됨
+   댓글은 msgs에 k(칸)를 붙여 저장. k가 없으면 보고 전체에 대한 말씀 */
+function ikey(x,i){return x.id||'i'+i}
+function hsh(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)}
+function keysOf(r){var d=r.data||{},o={};if(d.v===2){if(d.free||(d.files||[]).length)o.free=hsh(flat([d.free||'',(d.files||[]).map(fid)]));(d.items||[]).forEach(function(x,i){o[ikey(x,i)]=hsh(flat(x))})}return o}
+function okd(r,k){return !!r.seen||!!k&&!!r.okm&&!!r.okm[k]&&r.okm[k]===keysOf(r)[k]}
+function seenSet(r){var o={seen:true};if(r.data.v===2)o.okm=keysOf(r);return o}
+function talks(l){return l.map(function(m){return '<div class="talk '+(m.w==='pastor'?'pastor':'')+'"><div class="s">'+esc(m.n)+' · '+esc(when(m.at))+'</div><div class="p">'+esc(m.t)+'</div></div>'}).join('')}
+function cof(r,k){return (r.msgs||[]).filter(function(m){return (m.k||'')===k})}
+var CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8 5.3-5.8"/></svg>',CM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-5 0-8.5 3-8.5 7 0 2.3 1.2 4.2 3.2 5.5l-.7 3 3.5-1.8c.8.2 1.6.3 2.5.3 5 0 8.5-3 8.5-7s-3.5-7-8.5-7z"/></svg>';
+function bar(r,k){var ok=okd(r,k),n=cof(r,k).length,at=' data-r="'+esc(r.id)+'" data-k="'+esc(k)+'"';return '<span class="mks noprint">'+(boss?'<button type="button" class="mk'+(ok?' lit':'')+'" data-mark="ok"'+at+' aria-pressed="'+ok+'" aria-label="확인">'+CK+'</button>':ok?'<span class="mk lit" role="img" aria-label="목사님 확인">'+CK+'</span>':'')+(boss||n?'<button type="button" class="mk" data-mark="cm"'+at+' aria-label="댓글">'+CM+(n?'<i>'+n+'</i>':'')+'</button>':'')+'</span>'}
+function cbox(r,k){return '<div class="cbx" data-r="'+esc(r.id)+'" data-k="'+esc(k)+'">'+talks(cof(r,k))+'</div>'}
+function xcard(r){return '<div class="card exc">'+item(r).replace('class="card"','class="exa"')+bar(r,'')+cbox(r,'')+'</div>'}
+function box(id,k){return [].filter.call(app.querySelectorAll('.cbx'),function(x){return x.dataset.r===id&&x.dataset.k===k})[0]}
+function openC(id,k,t){var x=box(id,k);if(!x)return null;var f=document.createElement('form');f.className='cf';f.innerHTML='<textarea aria-label="댓글" placeholder="'+(boss?'이 보고에 대한 댓글':'목사님께 답글')+'"></textarea><button class="sm">보내기</button>';x.appendChild(f);f.firstChild.value=t||'';
+ f.onsubmit=function(e){e.preventDefault();var v=f.firstChild.value.trim();if(!v){f.firstChild.focus();return}var m={w:boss?'pastor':'staff',n:ME.name,t:v,at:new Date().toISOString()};if(k)m.k=k;
+  change(id,f.lastChild,function(r){return{set:!boss?{seen:false}:k?{sseen:false}:Object.assign(seenSet(r),{sseen:false}),push:m}},'댓글을 남겼습니다',f)};return f}
+/* 최신 보고를 확인한 뒤 저장하고, 쓰던 다른 댓글은 그대로 둔 채 화면을 다시 그림 */
+function change(id,btn,mk,msg,done){var r=R[id];if(btn.disabled)return;if(!r){toast('불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요');return}btn.disabled=true;
+ function redraw(){var op=[].filter.call(app.querySelectorAll('.cf'),function(f){return f!==done}).map(function(f){return [f.parentNode.dataset.r,f.parentNode.dataset.k,f.firstChild.value]}),mt=$('mt')&&$('mt').value,y=window.scrollY;fetched[id]=Date.now();render();op.forEach(function(o){openC(o[0],o[1],o[2])});if(mt&&$('mt'))$('mt').value=mt;window.scrollTo(0,y)}
+ fresh(r).then(function(){var o=mk(r);o.now=['up'];o.pre=r._u;return commit([W('reports/'+id,o)])}).then(function(){return get('reports/'+id)}).then(function(x){if(x)put([x]);redraw();toast(msg)}).catch(function(e){btn.disabled=false;toast(e.st===409?'그사이 보고가 바뀌었습니다. 새 내용을 보고 다시 눌러 주세요':why(e));if(e.st===409){done=null;get('reports/'+id).then(function(x){if(x){put([x]);redraw()}},function(){})}})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-mark]');if(!b)return;e.preventDefault();var id=b.dataset.r,k=b.dataset.k;
+ if(b.dataset.mark==='cm'){var x=box(id,k),f=x&&x.querySelector('.cf');if(f){if(!f.firstChild.value.trim())f.remove();else f.firstChild.focus()}else{f=openC(id,k);if(f)f.firstChild.focus()}return}
+ if(!R[id]){toast('불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요');return}
+ var was=okd(R[id],k);change(id,b,function(r){if(!k)return{set:was?{seen:false}:seenSet(r)};var all=keysOf(r),m={};Object.keys(all).forEach(function(j){if(j===k?!was:okd(r,j))m[j]=all[j]});return{set:{okm:m,seen:Object.keys(all).every(function(j){return m[j]})}}},was?'확인을 취소했습니다':'확인했습니다')});
+
+/* ===== 화면들 ===== */
+function render(){var hh=(hs()||'#home').slice(1).split('/');
+ if(hh[0]==='week')return weekPage(hh[1],hh[2]);if(hh[0]==='month')return monthPage(hh[1],hh[2]);if(hh[0]==='weeks'&&boss)return weekList(hh[1]);
+ if(!boss&&wkly(ME)&&(hh[0]==='home'||!K[hh[1]]&&hh[0]==='day'))return weekHome(hh[0]==='day'?hh[1]:'');
+ if(hh[0]==='edit'&&R[hh[1]]&&R[hh[1]].data.v===2)return editDay(R[hh[1]]);var h=(hs()||'#home').slice(1).split('/'),v=h[0],a=decodeURIComponent(h.slice(1).join('/')||'');
+ if(v==='r')return detail(a);if(v==='new'&&K[a]&&a!=='order'&&!boss)return form(a);if(v==='edit'&&R[a])return form(R[a].kind,R[a]);if(v==='order'&&boss)return form('order',null,a);
+ if(v==='list')return list();if(v==='orders')return orderList();if(v==='patients'&&boss)return patients(a);if(v==='more')return more();if(v==='att'&&boss)return att(a);if(v==='attm'&&boss)return attMonth(a);
+ if(v==='acct'&&boss)return accounts();if(v==='pw')return pw();return home()}
+
+function home(){head('업무보고',0,1);nav('home');var c=counts(),t=today(),h='';
+ if(!boss){var od=orders().filter(function(r){return r.status!=='done'}),un=reps().filter(function(r){return !r.sseen}),td=reps().filter(function(r){return r.day===t});
+  h=scene(ME.name,dayStr(t))+seg('home');
+  if(od.length)h+='<h2>목사님 지시</h2>'+od.map(function(r){return item(r)}).join('');if(un.length)h+='<h2>목사님이 답하셨습니다</h2>'+un.map(function(r){return item(r)}).join('');
+  h+='<h2>보고 쓰기</h2><div class="write">'+['daily','visit','patient','approval','etc'].map(function(k){return '<a href="#new/'+k+'">'+K[k].n+'<small>'+(k==='daily'&&td.some(function(r){return r.kind==='daily'})?'오늘 보고를 올렸습니다':K[k].d)+'</small></a>'}).join('')+'</div>';
+  h+='<h2>오늘 올린 보고</h2>'+(td.length?td.map(function(r){return item(r,1)}).join(''):'<p class="empty">아직 올린 보고가 없습니다.</p>');app.innerHTML=h+lock();return}
+ h=scene(ME.name,dayStr(t))+seg('home')+'<div class="sum"><a href="#list" data-f="new" class="'+(c.fresh?'hot':'')+'"><b>'+c.fresh+'</b>새 보고</a><a href="#list" data-f="wait" class="'+(c.wait?'hot':'')+'"><b>'+c.wait+'</b>결재 대기</a><a href="#orders"><b>'+c.open+'</b>진행 중 지시</a></div>';
+ var ps=staff().filter(function(m){return m.active}),at=attPeople(t);
+ if(!ps.length)h+='<h2>시작하기</h2><div class="card"><p style="margin:0">아직 직원 계정이 없습니다. 직원마다 계정을 만들고 안내문을 카톡으로 보내면 보고가 들어오기 시작합니다.</p><a class="btn" href="#acct">직원 계정 만들기</a></div>';
+ var wait=reps().filter(function(r){return r.status==='wait'}),nw=reps().filter(function(r){return !r.seen&&r.status!=='wait'}),os=orders().filter(function(r){return !r.seen});
+ if(wait.length)h+='<h2>결재를 기다립니다</h2>'+wait.map(function(r){return item(r)}).join('');
+ if(os.length)h+='<h2>지시에 새 소식이 있습니다</h2>'+os.map(function(r){return item(r)}).join('');
+ var wc=weekCards(),wt=tueOf(t);h+=wc;if(wc&&wkOpen(wt)){var ap=assocs().concat(edus()).map(function(m){return m.pid});nw=nw.filter(function(r){return !(r.kind==='daily'&&r.day>=wt&&ap.indexOf(r.pid)>=0)})}
+ if(nw.length)h+='<h2>새 보고</h2>'+nw.map(xcard).join('');
+ if(ps.length){h+='<h2>오늘 직원별 현황</h2><table><tr><th>이름</th><th>출퇴근</th><th>매일 보고</th></tr>'+ps.map(function(m){var a=at.filter(function(x){return x.name===m.name})[0],d=reps().filter(function(r){return r.pid===m.pid&&r.kind==='daily'&&r.day===t})[0];
+  return '<tr><td class="t">'+esc(m.name)+'</td><td>'+((!a||!a.in)&&d&&(d.data.in||d.data.out)?esc((d.data.in||'')+' ~ '+(d.data.out||''))+' <span class="s">직접 적음</span>':attTxt(a))+'</td><td>'+(d?'<a href="#r/'+esc(d.id)+'">보기</a>':a&&!a.works&&!a.in||m.days&&m.days.indexOf(dow(t))<0?'<span class="s">쉬는 날</span>':'<span class="s">아직 없음</span>')+'</td></tr>'}).join('')+'</table>'}
+ app.innerHTML=h+lock();on('.sum [data-f]',function(b){F={who:'',kind:'',st:b.dataset.f,ym:today().slice(0,7)};go('list')})}
+function attTxt(a){if(!a)return '<span class="s">기록 없음</span>';if(!a.in)return '<span class="s">'+(a.works?'출근 전':'쉬는 날')+'</span>';
+ var visit=/심방 \d\d:\d\d$/.test(a.note||'');return esc(a.in)+' ~ '+esc(a.out||'')+(visit?' <span class="s">심방 중</span>':a.out?'':' <span class="s">근무 중</span>')}
+
+var F={who:'',kind:'',st:'',ym:today().slice(0,7)};
+function list(){head(boss?'보고함':'내 보고');nav('list');var ms=[],y=today().slice(0,7);for(var i=0;i<24;i++){ms.push(y);var d=new Date(y+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-1);y=d.toISOString().slice(0,7)}
+ function op(v,n,c){return '<option value="'+esc(v)+'"'+(v===c?' selected':'')+'>'+esc(n)+'</option>'}
+ var h='<div class="filters"><select data-k="ym" aria-label="달">'+ms.map(function(m){return op(m,m.slice(0,4)+'년 '+ +m.slice(5)+'월',F.ym)}).join('')+'</select>'+
+ '<select data-k="kind" aria-label="종류">'+op('','모든 보고',F.kind)+['daily','visit','approval','patient','etc'].map(function(k){return op(k,K[k].n,F.kind)}).join('')+'</select>'+
+ (boss?'<select data-k="who" aria-label="직원">'+op('','모든 직원',F.who)+staff().map(function(m){return op(m.pid,m.name,F.who)}).join('')+'</select><select data-k="st" aria-label="상태">'+op('','전체',F.st)+op('new','새 보고만',F.st)+op('wait','결재 대기만',F.st)+'</select>':'')+'</div>';
+ var rs=reps().filter(function(r){return (F.st?(F.st==='new'?!r.seen:r.status==='wait'):r.ym===F.ym)&&(!F.kind||r.kind===F.kind)&&(!F.who||r.pid===F.who)});
+ var fresh=boss?rs.filter(function(r){return !r.seen&&r.status!=='wait'}):[];
+ if(F.st)h+='<p class="s" style="margin:0 0 8px">달에 상관없이 모두 보여 드립니다.</p>';
+ if(fresh.length>1)h+='<button class="btn w" id="allok">아래 새 보고 '+fresh.length+'건 모두 확인</button>';
+ h+=(rs.length?group(rs):'<p class="empty">'+(months[F.ym]||F.st?'해당하는 보고가 없습니다.':'불러오는 중…')+'</p>');app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll('select'),function(s){s.onchange=function(){F[s.dataset.k]=s.value;s.blur();list()}});
+ on('#allok',function(b){act(b,function(){return commit(fresh.map(function(r){return W('reports/'+r.id,{set:seenSet(r),now:['up'],pre:r._u})}))},function(){fresh.forEach(function(r){r.seen=true});toast('모두 확인했습니다');loadAll().then(function(){if(live())render()},function(){});list()})});
+ if(!months[F.ym]&&!F.st){var w=F.ym;loadMonth(w).then(function(){if(/^#list/.test(hs())&&F.ym===w)list()},function(e){toast(why(e))})}}
+
+function orderList(){head(boss?'지시':'받은 지시');nav('orders');var o=orders(),a=o.filter(function(r){return r.status!=='done'}).sort(function(x,y){return (x.data.due||'9')<(y.data.due||'9')?-1:1}),d=o.filter(function(r){return r.status==='done'}).slice(0,60);
+ app.innerHTML=(boss?'<a class="btn" style="margin-top:0" href="#order">새 지시 내리기</a>':'')+'<h2>진행 중</h2>'+(a.length?a.map(function(r){return item(r)}).join(''):'<p class="empty">진행 중인 지시가 없습니다.</p>')+(d.length?'<h2>완료</h2>'+d.map(function(r){return item(r)}).join(''):'')}
+
+function pkey(s){return String(s||'').replace(/\s/g,'')}
+function patients(who){head(who||'환우',!!who);nav('patients');
+ if(!patAll){app.innerHTML='<p class="empty">불러오는 중…</p>';find('reports',[['kind','EQUAL','patient']]).then(function(d){put(d);patAll=true;if(/^#patients/.test(hs()))render()},function(e){app.innerHTML='<p class="err">'+esc(why(e))+'</p>'});return}
+ var g={},rs=reps().filter(function(r){return r.kind==='patient'});rs.forEach(function(r){var k=pkey(r.data.who);(g[k]=g[k]||[]).push(r)});
+ if(who){var l=g[pkey(who)]||[];app.innerHTML=l.map(function(r){return '<a class="card" href="#r/'+esc(r.id)+'"><div class="row wrap"><span class="t g">'+esc(dayStr(r.day))+'</span>'+stag(r.data.state)+'</div><div class="p">'+esc(r.data.content)+'</div><div class="s">'+esc([r.data.place,r.name+' 보고'].filter(Boolean).join(' · '))+'</div></a>'}).join('')||'<p class="empty">기록이 없습니다.</p>';return}
+ function sec(t,f){var ks=Object.keys(g).filter(function(k){return f(g[k][0].data.state)});return ks.length?'<h2>'+t+' '+ks.length+'명</h2>'+ks.map(function(k){var r=g[k][0];return '<a class="card" href="#patients/'+encodeURIComponent(r.data.who)+'"><div class="row wrap"><span class="t g">'+esc(r.data.who)+'</span>'+stag(r.data.state)+'</div><div class="s">'+esc([r.data.place,dayStr(r.day),r.name].filter(Boolean).join(' · '))+'</div><div class="cut p">'+esc(r.data.content)+'</div></a>'}).join(''):''}
+ app.innerHTML=(sec('위중',function(s){return s==='위중'})+sec('돌봄 중',function(s){return s!=='위중'&&s!=='퇴원'})+sec('퇴원',function(s){return s==='퇴원'}))||'<p class="empty">아직 환우 보고가 없습니다.<br>직원이 올리면 환우별로 묶여 여기에 보입니다.</p>'}
+function stag(s){return tag([s||'',s==='위중'?'no':/퇴원|호전/.test(s)?'ok':'wait'])}
+
+function fields(r,d){if(d.v===2)return dayBody(d,r.day);return '<dl>'+K[r.kind].f.map(function(f){var v=d[f[0]];if(!v)return '';if(f[0]==='amount')v=won(v);if(f[2]==='date')v=dayStr(v);return '<dt>'+esc(f[1].replace(' (원)',''))+'</dt><dd>'+esc(v)+'</dd>'}).join('')+'</dl>'+flist(d.files)}
+var fetched={};
+function detail(id){var r=R[id];
+ if(!r||!(fetched[id]>Date.now()-15000)){fetched[id]=Date.now();get('reports/'+id).then(function(x){if(x){x.sseen0=x.sseen;put([x]);if(!boss&&!x.sseen)commit([W('reports/'+id,{set:{sseen:true}})]).then(function(){if(R[id]===x)x.sseen=true;return get('reports/'+id)}).then(function(y){if(y&&R[id])R[id]=y},function(){})}
+   else{delete R[id]}if(hs()==='#r/'+id&&(live()||!r))detail(id)},function(e){delete fetched[id];if(!r&&hs()==='#r/'+id){app.innerHTML='<p class="err">'+esc(why(e))+'</p>'}});
+  if(!r){head('보고',1);app.innerHTML='<p class="empty">불러오는 중…</p>';return}}
+ head(K[r.kind].n,1);nav(r.kind==='order'?'orders':'list');var od=r.kind==='order',mineEdit=!boss&&!od&&(r.data.v===2||(!r.seen&&/none|wait/.test(r.status))||r.status==='more');
+ var h='<div class="card"><div class="row wrap" style="margin-bottom:10px"><span class="g"><span class="t">'+esc(r.name)+'</span> <span class="s">'+esc(r.role)+'</span><br><span class="s">'+esc(dayStr(r.day))+' · '+esc(when(r.at))+(od?' 지시':' 올림')+'</span></span>'+tags(r)+'</div>'+(r.data.v===2?'</div>'+dayBody(r.data,r.day,r)+'<div>':fields(r,r.data))+
+ (r.orig?'<details style="margin-top:14px"><summary class="s">목사님이 고친 보고입니다 ('+esc(when(r.editAt))+'). 처음 내용 보기</summary><div class="card" style="margin:8px 0 0;background:var(--bg)">'+fields(r,r.orig)+'</div></details>':'')+'</div>';
+ if(boss&&r.status==='wait'||boss&&/^(ok|no|more)$/.test(r.status)&&!od)h+='<div class="btns"><button class="btn" data-ap="ok">승인</button><button class="btn w" data-ap="more">보완 요청</button><button class="btn r" data-ap="no">반려</button></div><p class="s" style="margin:8px 0 14px">아래에 사유를 적고 누르면 함께 전달됩니다.</p>';
+ if(boss&&!od&&!r.seen&&r.status!=='wait')h+='<button class="btn" id="seen" style="margin:0 0 14px">확인했습니다</button>';
+ if(!boss&&od&&r.status==='new')h+='<button class="btn" data-os="ok">확인했습니다</button>';if(!boss&&od&&r.status!=='done')h+='<button class="btn '+(r.status==='new'?'w':'')+'" data-os="done">다 했습니다</button>';
+ h+='<h2>'+(boss?'지시와 답글':'목사님 말씀과 답글')+'</h2>'+(talks((r.msgs||[]).filter(function(m){return !m.k||!(m.k in keysOf(r))}))||'<p class="s">아직 없습니다.</p>')+
+ '<textarea id="mt" style="min-height:84px" placeholder="'+(boss?'이 보고에 대한 지시나 답을 적어 주세요':'목사님께 답글을 적어 주세요')+'"></textarea><p class="err" id="err"></p><button class="btn" id="ms" style="margin-top:4px">보내기</button>';
+ if(boss||mineEdit)h+='<div class="btns" style="margin-top:18px">'+'<button class="btn w" id="ed">'+(!boss&&r.status==='more'?'고쳐서 다시 올리기':boss&&!od?'보고 내용 고치기':'고치기')+'</button>'+(boss||(r.status!=='more'&&!r.seen&&!(r.msgs||[]).length)?'<button class="btn r" id="del">지우기</button>':'')+'</div>';
+ if(boss&&!od)h+='<a class="btn w" href="#order/'+encodeURIComponent(r.pid)+'">'+esc(r.name)+' 님에게 따로 지시 내리기</a>';
+ app.innerHTML=h;
+ function msg(){var t=$('mt').value.trim();return t?{w:boss?'pastor':'staff',n:ME.name,t:t,at:new Date().toISOString()}:null}
+ function save(o,m){o.now=['up'];return function(){return commit([W('reports/'+id,o)]).then(function(){return get('reports/'+id)}).then(function(x){if(x)put([x]);toast(m)})}}
+ function again(){fetched[id]=Date.now();detail(id)}
+ function bossSet(o){return Object.assign(seenSet(R[id]),{sseen:false},o||{})}
+ on('#ms',function(b){var m=msg();if(!m){$('err').textContent='내용을 적어 주세요.';return}act(b,save({set:boss?bossSet():{seen:false},push:m},'보냈습니다'),again)});
+ on('#seen',function(b){var m=msg();act(b,save(m?{set:bossSet(),push:m}:{set:seenSet(R[id])},'확인했습니다'),function(){if(depth>0)back();else again()})});
+ on('[data-ap]',function(b){var s=b.dataset.ap,m=msg();if(s!=='ok'&&!m){$('err').textContent=(s==='no'?'반려':'보완 요청')+' 사유를 아래 칸에 적어 주세요.';$('mt').focus();return}
+  var o={set:bossSet({status:s}),pre:r._u};if(m)o.push=m;act(b,save(o,ST[s][0]+' 처리했습니다'),again)});
+ on('[data-os]',function(b){var m=msg(),s=b.dataset.os;act(b,function(){return save({set:{status:s,seen:false}},s==='done'?'완료로 알렸습니다':'확인했다고 알렸습니다')().then(function(){if(m)return save({set:{seen:false},push:m},'보냈습니다')()})},again)});
+ on('#ed',function(){go('edit/'+id)});
+ var sure=false;on('#del',function(b){if(!sure){sure=true;b.textContent='정말 지우기 (되돌릴 수 없음)';return}act(b,function(){return commit([{'delete':full('reports/'+id)}].concat(dropFiles((r.data.files||[]).concat(r.orig&&r.orig.files||[]).filter(function(f,i,a){return a.findIndex(function(g){return g.id===f.id})===i}))))},function(){delete R[id];toast('지웠습니다');go(od?'orders':'list',1)})})}
+
+/* 쓰기·고치기 */
+function form(kind,r,to){head(r?K[kind].n+' 고치기':kind==='order'?'새 지시':K[kind].n+' 쓰기',1);$('nav').hidden=true;var dk='rp_d_'+(S?S.uid:'')+'_'+kind,d=r?r.data:{},day=r?r.day:today(),od=kind==='order';
+ if(!r)try{var sv=JSON.parse(ls(dk)||'null');if(sv)d=sv}catch(e){}
+ var h='<form id="fm">';
+ if(od&&!r)h+='<label for="f_to">누구에게</label><select id="f_to"><option value="*">모든 직원</option>'+staff().filter(function(m){return m.active}).map(function(m){return '<option value="'+esc(m.pid)+'"'+(m.pid===to?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')+'</select>';
+ if(!od)h+='<label for="f_day">'+(kind==='visit'?'심방한 날':'날짜')+'</label><input type="date" id="f_day" value="'+esc(day)+'" max="'+today()+'">';
+ if(r&&r.status==='more'&&r.msgs.length)h='<div class="note p">'+esc(r.msgs[r.msgs.length-1].t)+'</div>'+h;
+ K[kind].f.forEach(function(f){var id='f_'+f[0],v=d[f[0]]||'';h+='<label for="'+id+'">'+esc(f[1])+(f[3]?'':' <i>(선택)</i>')+'</label>';
+  if(Array.isArray(f[2])){h=h.replace(/ <i>\(선택\)<\/i><\/label>$/,'</label>');h+='<select id="'+id+'">'+f[2].map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}
+  else if(f[2]==='ta')h+='<textarea id="'+id+'">'+esc(v)+'</textarea>';
+  else h+='<input id="'+id+'" value="'+esc(v)+'"'+(f[2]==='date'?' type="date"':f[2]==='num'?' inputmode="numeric"':'')+(kind==='patient'&&f[0]==='who'?' list="pts"':'')+' autocomplete="off">'});
+ if(kind==='patient'){var sn={};h+='<datalist id="pts">'+reps().filter(function(x){return x.kind==='patient'&&!sn[x.data.who]&&(sn[x.data.who]=1)}).map(function(x){return '<option value="'+esc(x.data.who)+'">'}).join('')+'</datalist>'}
+ var FL=keepFiles(d.files).slice();if(!od)h+='<label>사진·파일</label><div id="ffl"></div>';
+ h+='<p class="err" id="err"></p><button class="btn" id="sv">'+(r?(boss?'고친 내용 저장':'저장'):od?'지시 보내기':'목사님께 올리기')+'</button></form>';app.innerHTML=h;
+ function read(){var o={};K[kind].f.forEach(function(f){o[f[0]]=$('f_'+f[0]).value.trim()});if(FL.length)o.files=FL;return o}
+ function drawF(){if(!$('ffl')||!$('fm'))return;$('ffl').innerHTML=fbox('f',FL);if(!r)ls(dk,JSON.stringify(read()))}
+ if(!od){$('ffl').innerHTML=fbox('f',FL);$('ffl').addEventListener('change',function(e){if(e.target.dataset.fa)takeFiles(FL,e.target.files,drawF)});$('ffl').addEventListener('click',function(e){var b=e.target.closest('[data-fr]');if(b){FL.splice(FL.map(fid).indexOf(b.dataset.fr),1);drawF()}})}
+ var am=$('f_amount');if(am)am.oninput=function(){var n=am.value.replace(/[^\d]/g,'');am.value=n?Number(n).toLocaleString('ko-KR'):''};
+ if(!r)$('fm').addEventListener('input',function(){ls(dk,JSON.stringify(read()))});
+ $('fm').onsubmit=function(e){e.preventDefault();var o=read(),miss=K[kind].f.filter(function(f){return f[3]&&!o[f[0]]})[0];
+  if(busyF){$('err').textContent='사진을 준비하고 있습니다. 잠시 뒤에 다시 눌러 주세요.';return}
+  if(miss){$('err').textContent='"'+miss[1]+'" 칸을 적어 주세요.';$('f_'+miss[0]).focus();return}
+  var dy=od?day:($('f_day').value||today());
+  if(r){var set={data:o};if(!od){set.day=dy;set.ym=dy.slice(0,7)}var nw=['up'];
+   if(boss){if(!od){if(!r.orig)set.orig=r.data;nw.push('editAt')}set.seen=true;set.sseen=false}else{set.status=kind==='approval'?'wait':'none';set.seen=false}
+   act($('sv'),function(){return sendFiles(FL,r.id,r.pid).then(function(){return fresh(r)}).then(function(){return commit([W('reports/'+r.id,{set:set,now:nw,pre:r._u})].concat(gone(r,FL)))}).then(function(){return get('reports/'+r.id)}).then(function(x){put([x])})},function(){toast('저장했습니다');fetched[r.id]=Date.now();if(depth>0)back();else go('r/'+r.id,1)});return}
+  var tos=od?staff().filter(function(m){return m.active&&($('f_to').value==='*'||$('f_to').value===m.pid)}):[{pid:ME.pid,name:ME.name,title:ME.title}];
+  if(!tos.length){$('err').textContent='지시를 받을 직원 계정이 아직 없습니다. 더보기에서 먼저 만들어 주세요.';return}
+  var ids=this.ids=this.ids||tos.map(function(){return rnd(20)}),key=tos.map(function(m){return m.pid}).join();if(this.key!==key){this.key=key;ids=this.ids=tos.map(function(){return rnd(20)})}
+  var mk=function(){return tos.map(function(m,i){return W('reports/'+ids[i],{create:1,now:['at','up'],set:{pid:m.pid,name:m.name,role:m.title,kind:kind,day:dy,ym:dy.slice(0,7),data:o,status:od?'new':kind==='approval'?'wait':'none',seen:od,sseen:!od,msgs:[]}})})};
+  act($('sv'),function(){return sendFiles(od?[]:FL,ids[0],ME.pid).then(function(){return commit(mk())}).catch(function(er){if(er.st===409||er.st===0)return get('reports/'+ids[0]).then(function(x){if(!x)throw er});throw er}).then(function(){ls(dk,null);
+    return Promise.all(ids.map(function(i){return get('reports/'+i)})).then(function(x){put(x.filter(Boolean))},function(){loadedAt=0})})},
+   function(){toast(od?'지시를 보냈습니다':'목사님께 올렸습니다');go(od?'orders':'home',1)})}}
+
+/* 쓰는 동안 목사님이 '확인'만 눌러도 문서 시각이 바뀜. 내용이 그대로면 이어서 저장하고, 내용이 바뀌었을 때만 멈춤 */
+function flat(v){return JSON.stringify(v,function(k,x){if(!x||typeof x!=='object'||Array.isArray(x))return x;var o={};Object.keys(x).sort().forEach(function(j){o[j]=x[j]});return o})}
+function fresh(r){return get('reports/'+r.id).then(function(x){if(!x||flat(x.data)!==flat(r.data)){var e=new Error('precondition');e.st=409;throw e}r._u=x._u;r.orig=x.orig;r.status=x.status;r.okm=x.okm;r.seen=x.seen;r.msgs=x.msgs})}
+/* 직원이 고치면서 뺀 파일은 지움. 목사님이 고치기 전의 처음 내용에 있던 파일은 남김 */
+function gone(r,l){var k=l.concat(r.orig&&r.orig.files||[]);return boss?[]:dropFiles((r.data.files||[]).filter(function(f){return !k.some(function(g){return g.id===f.id})}))}
+
+/* ===== 부목사: 화~일 업무보고와 한 주 정리 ===== */
+var IT_={visit:['심방',[['time','일시'],['place','장소','심방한 곳'],['people','인원','누구를, 모두 몇 명'],['word','말씀','ta'],['bible','성경','예: 시편 23편 1~6절'],['pray','기도제목','ta']]],
+ meet:['회의',[['host','주관','회의를 이끈 모임이나 부서'],['place','장소','모인 곳'],['people','인원','예: 12명'],['content','회의내용','ta']]],
+ iv:['면담',[['name','성함','누구와 만났는지'],['content','내용','ta']]],
+ memo:['비고',[['content','내용','ta']]],
+ sch:['주일학교',[['text','설교본문','예: 마태복음 5장 1~12절'],['title','설교제목',''],['dev','교사경건회','ta'],['att','출석','att',['sn','sp','tn','tp']],['ab','결석 학생','ta',0,'이름과 까닭, 연락한 내용'],['tab','결석 선생님','ta',0,'이름과 까닭'],['study','공과공부 또는 2부 순서','ta'],['meet','회의 내용','ta'],['note','건의사항 및 비고','ta']]],
+ approval:['결재요청',K.approval.f],patient:['환우',K.patient.f]};
+/* 결재요청과 환우은 같은 화면에서 쓰지만, 올릴 때 따로 저장되어 결재함과 환우 화면으로 감 */
+var XK=['approval','patient'],TILES=['visit','meet','iv','patient','memo'];
+/* 주일학교 보고서: 부서마다 한 장. 인원은 '몇 명 중 몇 명 출석' */
+function edu(m){return !!(m&&m.depts&&m.depts.length)}
+function nm_(x){return x.t==='sch'?x.dept||'주일학교':IT_[x.t][0]}
+function att_(w,n,p){return n||p?w+' '+(n?n+'명 중 ':'')+(p?p+'명':'–'):''}
+function atts(x){return [att_('학생',x.sn,x.sp),att_('선생님',x.tn,x.tp)].filter(Boolean)}
+function owner(r){return !r||!boss?ME:staff().filter(function(m){return m.pid===r.pid})[0]||{}}
+/* 새 보고서. 전체 인원은 지난번 보고에서 가져옴 */
+function newSch(dept){var o={t:'sch',id:rnd(20),dept:dept};reps().some(function(r){return r.kind==='daily'&&r.pid===ME.pid&&(r.data.items||[]).some(function(x){if(x.t==='sch'&&x.dept===dept&&x.sn){o.sn=x.sn;if(x.tn)o.tn=x.tn;return true}})});return o}
+function isX(x){return XK.indexOf(x.t)>=0}
+function bare(x){return !Object.keys(x).some(function(k){return k!=='t'&&k!=='id'&&!(x.t==='sch'&&/^(dept|sn|tn)$/.test(k))&&String(x[k]).trim()&&!IT_[x.t][1].some(function(f){return f[0]===k&&Array.isArray(f[2])})})}
+function menu(m){return '<div class="am"><button type="button" class="amb" aria-haspopup="true" aria-expanded="false">+ 추가</button><div class="aml" hidden>'+TILES.filter(function(t){return (!boss||XK.indexOf(t)<0)&&(t==='patient'||!edu(m)||assoc(m))}).map(function(t){return '<button type="button" data-add="'+t+'">'+ic(t)+IT_[t][0]+'</button>'}).join('')+(edu(m)?m.depts.map(function(d){return '<button type="button" data-add="sch:'+esc(d)+'">'+ic('sch')+esc(d)+' 보고서</button>'}).join(''):'')+'</div></div>'}
+function shut(x){[].forEach.call(document.querySelectorAll('.aml'),function(m){if(m!==x){m.hidden=true;m.previousSibling.setAttribute('aria-expanded','false')}})}
+document.addEventListener('click',function(e){var b=e.target.closest('.amb');shut(b&&b.nextSibling);if(b){var m=b.nextSibling;m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+/* 출근·퇴근시간: 본인이 적는 시각. 태블릿 QR 출퇴근 기록과는 따로임 */
+function times(d){return [d.in?'출근 '+clock(d.in):'',d.out?'퇴근 '+clock(d.out):''].filter(Boolean).join(' · ')}
+function big(i,t){return ic(i)+'<i></i><span>'+t+'</span>'+ic('next')}
+function trow(k,v,day){return '<div class="tm">'+ic(k)+'<label for="t_'+k+'">'+(k==='in'?'출근시간':'퇴근시간')+'</label><input type="time" id="t_'+k+'" data-t="'+k+'" value="'+esc(v||'')+'">'+(day===today()&&!boss?'<button type="button" class="sm" data-now="'+k+'">지금</button>':'')+'</div>'}
+var ADD='';
+function assoc(m){return /부목사/.test(m&&m.title||'')}
+function wkly(m){return assoc(m)||edu(m)}
+var TY=['visit','meet','iv','memo','sch'];
+function cnt(d){var a=d.items||[];return TY.map(function(t){return a.filter(function(x){return x.t===t}).length})}
+function tueOf(d){return addDay(d,-((new Date(d+'T00:00:00Z').getUTCDay()+5)%7))}
+function dow(d){return new Date(d+'T00:00:00Z').getUTCDay()}
+/* 한 주의 날짜. m을 주면 그 사람의 근무 요일만(보고를 올린 날은 함께) */
+function wdays(t,m){var a=[0,1,2,3,4,5].map(function(i){return addDay(t,i)});return m&&m.days?a.filter(function(d){return m.days.indexOf(dow(d))>=0||dayRep(m.pid,d)}):a}
+function wins_(n){return n<6?' style="grid-template-columns:repeat('+n+',minmax(0,76px));justify-content:center"':''}
+function md(d){return +d.slice(5,7)+'월 '+ +d.slice(8)+'일'}
+function wkOpen(t){return kst().slice(0,16)>=addDay(t,5)+'T15:00'}
+function range(t){return md(t)+' ~ '+md(addDay(t,5))}
+function dayRep(pid,d){var a=reps().filter(function(r){return r.pid===pid&&r.kind==='daily'&&r.day===d});return a.filter(function(r){return r.data.v===2})[0]||a[0]}
+function needWeek(t){var ms=[t.slice(0,7),addDay(t,5).slice(0,7)].filter(function(m,i,a){return a.indexOf(m)===i&&!months[m]});if(!ms.length)return null;return Promise.all(ms.map(loadMonth))}
+function clock(v){var m=/^(\d\d):(\d\d)$/.exec(v||'');if(!m)return v||'';var h=+m[1];return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m[2]==='00'?'':' '+ +m[2]+'분')}
+function sheet(x,day,n,date,r,k){return '<div class="sheet '+x.t+'"><h3>'+ic(x.t)+'<span>'+(date?esc(dayStr(day))+' ':'')+(x.t==='sch'?'주일학교 보고서 <small>'+esc(x.dept)+'</small>':IT_[x.t][0])+(n?' '+n:'')+'</span>'+(r?bar(r,k):'')+'</h3>'+IT_[x.t][1].map(function(f){var v=f[0]==='time'?dayStr(day)+(x.time?' '+clock(x.time):''):x[f[0]];if(f[2]==='att')return '<div class="ln"><span>출석</span><div class="atv">'+(atts(x).map(function(w){return '<span>'+esc(w)+'</span>'}).join(', ')||'<span class="s">적지 않음</span>')+'</div></div>';return '<div class="ln"><span>'+f[1]+'</span><div>'+(v?esc(v):'<span class="s">적지 않음</span>')+'</div></div>'}).join('')+(r?cbox(r,k):'')+'</div>'}
+function late(r){return !boss&&r.data.v===2&&!r.data.out&&r.day===today()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-late]');if(b)change(b.dataset.late,b,function(r){return{set:{data:Object.assign({},r.data,{out:kst().slice(11,16)})}}},'퇴근시간을 기록했습니다')});
+function dayBody(d,day,r){var c=cnt(d),k={visit:0,meet:0,iv:0,memo:0,sch:0,approval:0,patient:0};return (d.free||d.files&&d.files.length||d.in||d.out||r&&late(r)?'<div class="card">'+(r?'<div class="fh"><b>업무보고</b>'+(keysOf(r).free?bar(r,'free'):'')+'</div>':'')+(d.in?'<div class="tl">출근 '+clock(d.in)+'</div>':'')+'<div class="p">'+esc(d.free)+'</div>'+flist(d.files)+(d.out?'<div class="tl">퇴근 '+clock(d.out)+'</div>':r&&late(r)?'<button type="button" class="sm lt" data-late="'+esc(r.id)+'">퇴근시간 지금으로 기록</button>':'')+(r?cbox(r,'free'):'')+'</div>':'')+(d.items||[]).map(function(x,i){k[x.t]++;return sheet(x,day,x.t!=='sch'&&c[TY.indexOf(x.t)]>1?k[x.t]:0,0,r,ikey(x,i))}).join('')}
+function wkNav(t,base,last){last=last||tueOf(today());return '<div class="wknav noprint"><button class="sm" data-w="'+base+addDay(t,-7)+'">‹ 이전</button><span'+(base?'':' class="yr"')+'>'+(base?'<i>':'<b>')+t.slice(0,4)+'년'+(addDay(t,5).slice(0,4)!==t.slice(0,4)?' ~ '+addDay(t,5).slice(0,4)+'년':'')+(base?'</i>'+range(t):'</b>')+'</span><button class="sm" data-w="'+base+addDay(t,7)+'"'+(t>=last?' disabled style="opacity:.4"':'')+'>다음 ›</button></div>'}
+
+var SEL='';
+function weekHome(d){var t0=today();if(!/^\d{4}-\d\d-\d\d$/.test(d||''))d=SEL||t0;if(d>t0)d=t0;var t=tueOf(d);if(addDay(t,6)===d)d=addDay(t,5);function open_(x){return wdays(x,ME).filter(function(y){return y<=t0})}
+ var last=tueOf(t0);if(!open_(last).length)last=addDay(last,-7);if(t>last)t=last;if(wdays(t,ME).indexOf(d)<0){var o_=open_(t);d=o_.filter(function(y){return y<=d}).pop()||o_[0]||d}SEL=d;
+ head('업무보고',0,1);nav('home');var w=needWeek(t);if(w){app.innerHTML='<p class="empty">불러오는 중…</p>';w.then(function(){if(/^#?(home|day)?(\/|$)/.test(hs()))render()},function(e){app.innerHTML='<p class="err">'+esc(why(e))+'</p>'});return}
+ var od=orders().filter(function(r){return r.status!=='done'}),un=reps().filter(function(r){return !r.sseen}),r=dayRep(ME.pid,d),h='';
+ var al='';if(od.length)al+='<h2>목사님 지시</h2>'+od.map(function(x){return item(x)}).join('');if(un.length)al+='<h2>목사님이 답하셨습니다</h2>'+un.map(function(x){return item(x)}).join('');
+ h+=scene(ME.name,dayStr(t0))+seg('home')+'<div class="wk">'+wkNav(t,'',last)+'<div class="wins"'+wins_(wdays(t,ME).length)+'>'+wdays(t,ME).map(function(x){var q=dayRep(ME.pid,x);return '<button data-d="'+x+'" class="'+(q?'done':'')+'"'+(x>t0?' disabled':'')+(x===d?' aria-current="date"':'')+' aria-label="'+esc(dayStr(x))+stTxt(q)+'">'+'일월화수목금토'[dow(x)]+win(0,q,x===d,+x.slice(8),x===t0)+'</button>'}).join('')+'</div>'+legend()+'</div>'+al+(al?'<div style="height:14px"></div>':'');
+ var sep=reps().filter(function(x){return x.day===d&&x.kind!=='daily'}),sepH=sep.length?'<h2>이날 올린 '+(sep.some(function(x){return x.kind!=='patient'})?'다른 보고':'환우 보고')+'</h2>'+sep.map(function(x){return item(x)}).join(''):'';
+ h+='<div id="dayc"></div>'+sepH;
+ app.innerHTML=h;on('[data-d]',function(b){SEL=b.dataset.d;weekHome(SEL)});on('[data-w]',function(b){var x=b.dataset.w;var o=open_(x);SEL=(addDay(x,5)>t0?o[o.length-1]:o[0])||x;weekHome(SEL)});
+ if(r&&r.data.v===2){$('dayc').innerHTML='<div class="row wrap" style="margin-bottom:10px"><span class="t g" style="font:700 calc(17px*var(--t)) var(--sans)">'+esc(dayStr(d))+' 보고</span>'+tags(r)+menu(ME)+'</div>'+dayBody(r.data,d,r)+'<a class="go" href="#edit/'+r.id+'">'+big('pen','고치기')+'</a><a class="btn w" href="#r/'+r.id+'">목사님 말씀 보기</a>';on('#dayc [data-add]',function(b){ADD=b.dataset.add;go('edit/'+r.id)})}
+ else if(r)$('dayc').innerHTML=item(r);else dayForm($('dayc'),d,null);app.insertAdjacentHTML('beforeend',lock())}
+
+function fid(f){return f.id}
+function canon(a){return a.map(function(x){return Object.keys(x).sort().map(function(k){return [k,x[k]]})})}
+function editDay(r){head(dayStr(r.day)+' 보고 고치기',1);$('nav').hidden=true;app.innerHTML='<div id="dayc"></div>';dayForm($('dayc'),r.day,r)}
+function dayForm(box,day,r){var dk='rp_d_'+(S?S.uid:'')+'_day_'+(r?r.id:day),D={free:'',items:[],files:[]},lost=0;if(!r&&edu(ME)&&dow(day)===0)D.items=ME.depts.map(newSch);if(r)D=JSON.parse(JSON.stringify({free:r.data.free||'',items:r.data.items||[],files:r.data.files||[],in:r.data.in||'',out:r.data.out||''}));
+ try{var sv=JSON.parse(ls(dk)||'null');if(sv&&(!r||sv.u===flat(r.data))){D={free:sv.free,items:sv.items,files:keepFiles(sv.files),in:sv.in||'',out:sv.out||''};lost=(sv.files||[]).length-D.files.length;D.items.forEach(function(x){if(x.files){var k=keepFiles(x.files);lost+=x.files.length-k.length;x.files=k}});var kept=D.free||D.items.length||D.files.length||lost}}catch(e){}
+ box.innerHTML='<form id="df"><div class="paper"><div class="ph"><label for="dfree">'+esc(dayStr(day))+' 업무보고</label>'+menu(owner(r))+'</div>'+trow('in',D.in,day)+'<div class="wrt">'+ic('pen')+'<textarea id="dfree" rows="2" placeholder="오늘 하신 일을 적어 주세요"></textarea></div><div id="dfl"></div>'+trow('out',D.out,day)+'</div><div id="its" style="margin-top:18px"></div><button class="go" id="sv">'+(boss?big('pen','저장'):big('up','목사님께 올리기'))+'</button>'+'<p class="err" id="err"></p>'+(kept?'<p class="s">쓰시던 글을 이어서 보여 드립니다.'+(lost?' 붙이셨던 파일은 다시 골라 주세요.':'')+'</p>':'')+'</form>';
+ $('dfree').value=D.free;
+ function save(){ls(dk,JSON.stringify({u:r?flat(r.data):'',free:D.free,items:D.items,files:D.files,in:D.in||'',out:D.out||''}))}
+ function drawF(){if(f.isConnected){$('dfl').innerHTML=fbox('d',D.files);draw();save()}}
+ function flOf(e){var k=e.closest('.fl').dataset.k;if(k==='d')return D;return D.items[+k]}
+ function draw(){var c={},k={visit:0,meet:0,iv:0,memo:0,sch:0,approval:0,patient:0};D.items.forEach(function(x){c[x.t]=(c[x.t]||0)+1});$('its').innerHTML=D.items.map(function(x,i){k[x.t]++;var g=IT_[x.t];
+   return '<div class="sheet '+x.t+'"><h3>'+ic(x.t)+'<span>'+(x.t==='sch'?'주일학교 보고서 <small>'+esc(x.dept)+'</small>':g[0]+(c[x.t]>1?' '+k[x.t]:''))+'</span><button type="button" data-rm="'+i+'">빼기</button></h3>'+g[1].map(function(f){var id='i'+i+'_'+f[0],v=esc(x[f[0]]||''),a=' id="'+id+'" data-i="'+i+'" data-f="'+f[0]+'"',c;
+    if(f[2]==='att'){var ai=function(n,l){return '<input inputmode="numeric" maxlength="4" autocomplete="off" id="i'+i+'_'+n+'" data-i="'+i+'" data-f="'+n+'" value="'+esc(x[n]||'')+'" aria-label="'+l+'">'};return '<div class="ln"><label for="i'+i+'_sn">출석</label><div class="in atr"><span>학생 '+ai('sn','학생 전체')+' 명 중 '+ai('sp','학생 출석')+' 명</span><span>선생님 '+ai('tn','선생님 전체')+' 명 중 '+ai('tp','선생님 출석')+' 명</span></div></div>'}
+    if(f[0]==='time')c='<div class="two"><span>'+esc(dayStr(day))+'</span><input type="time" step="300"'+a+' value="'+v+'"></div>';
+    else if(Array.isArray(f[2]))c='<select'+a+'>'+f[2].map(function(o){return '<option'+(o===x[f[0]]?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+    else if(f[2]==='date')c='<input type="date"'+a+' value="'+v+'">';else if(f[2]==='num')c='<input inputmode="numeric"'+a+' value="'+v+'" autocomplete="off">';
+    else if(f[2]==='ta')c='<textarea'+a+' placeholder="'+esc(f[4]||'')+'">'+v+'</textarea>';else c='<input'+a+' value="'+v+'" placeholder="'+esc(f[2]==='in'?'':f[2])+'" autocomplete="off">';
+    return '<div class="ln"><label for="'+id+'">'+f[1]+'</label><div class="in">'+c+'</div></div>'}).join('')+(isX(x)?'<div class="ln"><span>파일</span><div class="in">'+fbox(i,x.files||(x.files=[]))+'</div></div>':'')+'</div>'}).join('')}
+ function add(t){var o={t:t,id:rnd(20)};if(t.slice(0,4)==='sch:'){var dp=t.slice(4),at=D.items.map(function(x){return x.t==='sch'&&x.dept===dp}).indexOf(true);if(at>=0){$('its').children[at].scrollIntoView({block:'start',behavior:'smooth'});return}t='sch';o=newSch(dp)}if(isX(o)){IT_[t][1].forEach(function(f){if(Array.isArray(f[2]))o[f[0]]=f[2][0]})}D.items.push(o);draw();save();var s=$('its').lastChild;s.scrollIntoView({block:'center'});var n=s.querySelector('input,textarea');if(n&&t!=='meet'&&t!=='sch')n.focus({preventScroll:true})}
+ draw();$('dfl').innerHTML=fbox('d',D.files);var f=$('df');
+ f.addEventListener('change',function(e){if(e.target.dataset.fa){var o=flOf(e.target);takeFiles(o.files,e.target.files,drawF)}});if(ADD){var ad=ADD;ADD='';if(r)add(ad)}
+ f.addEventListener('input',function(e){var t=e.target;if(t.id==='dfree')D.free=t.value;else if(t.dataset.t)D[t.dataset.t]=t.value;else if(t.dataset.f==='amount'){var am=t.value.replace(/[^\d]/g,'');t.value=am?Number(am).toLocaleString('ko-KR'):'';D.items[+t.dataset.i].amount=t.value}else if(t.dataset.f){if(/^[st][np]$/.test(t.dataset.f))t.value=t.value.replace(/[^\d]/g,'');D.items[+t.dataset.i][t.dataset.f]=t.value}save()});
+ f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=b.dataset;
+  if(q.now){D[q.now]=$('t_'+q.now).value=kst().slice(11,16);save()}
+  else if(q.fr){var fo=flOf(b);fo.files.splice(fo.files.map(fid).indexOf(q.fr),1);drawF()}
+  else if(q.add)add(q.add);
+  else if(q.rm!==undefined){var x=D.items[+q.rm],full=!bare(x);if(full&&!q.sure){q.sure=1;b.textContent='정말 뺄까요?';return}D.items.splice(+q.rm,1);draw();save()}});
+ f.onsubmit=function(e){e.preventDefault();var its=D.items.filter(function(x){return !bare(x)}).map(function(x){var o={t:x.t};Object.keys(x).forEach(function(k){if(k==='files'){if(x[k].length)o[k]=x[k]}else if(k!=='t'&&String(x[k]).trim())o[k]=String(x[k]).trim()});return o}),xs=its.filter(isX);its=its.filter(function(x){return !isX(x)});var data={v:2,free:D.free.trim(),items:its};if(D.files.length)data.files=D.files;if(D.in)data.in=D.in;if(D.out)data.out=D.out;
+  if(busyF){$('err').textContent='사진을 준비하고 있습니다. 잠시 뒤에 다시 눌러 주세요.';return}
+  var none=!data.free&&!its.length&&!D.files.length;if(none&&(r||!xs.length)){$('err').textContent='업무 내용이나 [+ 추가]의 칸 가운데 하나는 적어 주세요.';return}
+  if(its.some(function(x){return x.t==='iv'&&!x.name})){$('err').textContent='면담의 성함을 적어 주세요.';return}
+  var ov=its.filter(function(x){return x.t==='sch'&&(+x.sp>+(x.sn||x.sp)||+x.tp>+(x.tn||x.tp))})[0];if(ov){$('err').textContent=ov.dept+' 보고서의 출석 인원이 전체 인원보다 많습니다. 숫자를 확인해 주세요.';return}
+  var ms='';xs.some(function(x){return IT_[x.t][1].some(function(f){if(f[3]&&!x[f[0]])ms=IT_[x.t][0]+'의 "'+f[1]+'" 칸을 적어 주세요.';return ms})});if(ms){$('err').textContent=ms;return}
+  var id=r?r.id:'d_'+ME.pid+'_'+day,tsame=r&&(r.data.in||'')===(D.in||'')&&(r.data.out||'')===(D.out||''),only=r&&JSON.stringify([r.data.free||'',canon(r.data.items||[]),(r.data.files||[]).map(fid)])===JSON.stringify([data.free,canon(its),D.files.map(fid)]),same=only&&tsame&&xs.length;
+  function mk(){var w;
+  if(r){var set={data:data,seen:boss},nw=['up'];if(boss){if(!r.orig)set.orig=r.data;nw.push('editAt');set.sseen=false}else if(only&&!tsame)set={data:data};else set.status='none';w=W('reports/'+id,{set:set,now:nw,pre:r._u})}
+  else w=W('reports/'+id,{create:1,now:['at','up'],set:{pid:ME.pid,name:ME.name,role:ME.title,kind:'daily',day:day,ym:day.slice(0,7),data:data,status:'none',seen:false,sseen:true,msgs:[]}});
+  var ws=none||same?[]:[w];if(r&&!same)ws=ws.concat(gone(r,D.files));xs.forEach(function(x){var o={};IT_[x.t][1].forEach(function(f){o[f[0]]=x[f[0]]||''});if(x.files)o.files=x.files;ws.push(W('reports/'+x.id,{create:1,now:['at','up'],set:{pid:ME.pid,name:ME.name,role:ME.title,kind:x.t,day:day,ym:day.slice(0,7),data:o,status:x.t==='approval'?'wait':'none',seen:false,sseen:true,msgs:[]}}))});
+  return ws}
+  var ids=(none||same?[]:[id]).concat(xs.map(fid));
+  /* 응답을 못 받았어도 이미 저장되었는지 확인함. 결재요청·환우가 있으면 한꺼번에 저장되므로 그것으로 확인 */
+  act($('sv'),function(){return xs.reduce(function(p,x){return p.then(function(){return sendFiles(x.files||[],x.id,ME.pid)})},none?Promise.resolve():sendFiles(D.files,id,r?r.pid:ME.pid)).then(function(){save();if(r&&!same)return fresh(r)}).then(function(){return commit(mk())}).catch(function(er){if(er.st!==409&&er.st!==0||r&&!xs.length)throw er;return get('reports/'+(xs.length?xs[0].id:id)).then(function(x){if(!x||!xs.length&&(JSON.stringify(canon(x.data.items||[]))!==JSON.stringify(canon(its))||x.data.free!==data.free))throw er})}).then(function(){return Promise.all(ids.map(function(i){return get('reports/'+i)}))}).then(function(x){put(x.filter(Boolean))})},
+   function(){ls(dk,null);toast(boss?'저장했습니다':'목사님께 올렸습니다');if(r){fetched[id]=Date.now();if(depth>0)back();else go('home',1)}else{render();window.scrollTo(0,0)}})}}
+
+/* ===== 주간보고·월간보고: 다이어리처럼 날짜 아래에 한 일을 정리. 직원은 자기 것만, 담임목사는 모든 교역자 또는 한 사람 ===== */
+function seg(cur){return '<div class="seg noprint">'+[['home','오늘'],['week','주간보고'],['month','월간보고']].map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div>'}
+/* 이름을 한 글자로. 보통은 성, 성이 같은 분이 있으면 이름 첫 글자, 그것도 같으면 이름 두 글자. 직원 계정 화면에서 정한 글자(mark)가 있으면 그것 */
+function ini(pid){var ps=staff().map(function(m){return {p:m.pid,n:m.name.split(' ')[0],m:m.mark||''}}),me=ps.filter(function(m){return m.p===pid})[0];if(!me)return '?';if(me.m)return me.m;function dup(m){return ps.some(function(x){return x.p!==m.p&&x.n[0]===m.n[0]})}function mk(m,k){return m.m||dup(m)?m.n.slice(1,1+k)||m.n:m.n[0]}
+ for(var k=1;k<3;k++)if(!ps.some(function(x){return x.p!==pid&&mk(x,k)===mk(me,k)}))return mk(me,k);return me.n}
+function exOf(pid,d){var m=dayRep(pid,d);return reps().filter(function(r){return r.pid===pid&&r.day===d&&r!==m}).reverse()}
+function freeOf(r){return r?(r.data.v===2?r.data.free||'':[r.data.done,r.data.note].filter(Boolean).join('\n')):''}
+function itemsOf(r){return ((r&&r.data.items)||[]).map(function(x,i){return [x,ikey(x,i)]}).sort(function(a,b){return (a[0].time||'99')<(b[0].time||'99')?-1:(a[0].time||'99')>(b[0].time||'99')?1:0})}
+var XN={visit:'심방',patient:'환우',approval:'결재',etc:'기타',daily:'업무'};
+function itTxt(x){return x.t==='visit'?[clock(x.time),x.place,x.people].filter(Boolean).join(' · ')||x.word||'':x.t==='meet'?[x.host,x.place,x.people].filter(Boolean).join(' · ')||x.content||'':x.t==='iv'?x.name||'':x.t==='sch'?atts(x).join(', ')||x.title||'보고서':x.content||''}
+function tally(pid,d){var c={},r=dayRep(pid,d);function add(n){c[n]=(c[n]||0)+1}itemsOf(r).forEach(function(a){add(IT_[a[0].t][0])});exOf(pid,d).forEach(function(x){add(XN[x.kind])});return c}
+/* 달력 칸에 넣을 짧고 구체적인 내용: '최영호 집사 심방', '제2여전도회 회의' */
+function gist(pid,d){var o=[],r=dayRep(pid,d);function cut(v){return String(v||'').split(/[,\n]/)[0].trim()}function add(n,v){v=cut(v);o.push(v?(v.slice(-n.length)===n?v:v+' '+n):n)}
+ itemsOf(r).forEach(function(a){var x=a[0];if(x.t==='visit')add('심방',x.people||x.place);else if(x.t==='meet')add('회의',x.host||x.content);else if(x.t==='iv')add('면담',x.name);else if(x.t==='sch')o.push(x.dept+(x.sp?' '+x.sp+(x.sn?'/'+x.sn:'')+'명':' 보고서'));else o.push(cut(x.content)||'비고')});
+ exOf(pid,d).forEach(function(x){o.push((x.kind==='patient'?'환우 ':'')+cut(title(x)))});
+ freeOf(r).split('\n').forEach(function(v){if(v.trim())o.push(v.trim())});return o}
+var OPEN={};document.addEventListener('toggle',function(e){var k=e.target.dataset&&e.target.dataset.dk;if(k)OPEN[k]=e.target.open},true);
+function fold(k,t,ico,name,txt,b,inner,talk){return '<div class="it '+t+'"><details data-dk="'+esc(k)+'"'+(OPEN[k]?' open':'')+'><summary>'+ic(ico)+'<span class="hg"><b>'+name+'</b> <span>'+esc(txt)+'</span></span>'+b+'</summary>'+inner+'</details>'+talk+'</div>'}
+/* 한 사람의 하루. full이면 확인·댓글과 자세한 표까지, 아니면 줄만 */
+function oneDay(pid,d,full){var r=dayRep(pid,d),ex=exOf(pid,d),f=freeOf(r),h='';if(!r&&!ex.length)return '<span class="s">'+(d>today()?'':'보고 없음')+'</span>';
+ if(r)h+='<div class="fh"><a class="dl" href="#r/'+esc(r.id)+'">'+([r.data.in&&'출근 '+esc(r.data.in),r.data.out&&'퇴근 '+esc(r.data.out)].filter(Boolean).join(' · ')||'업무보고')+' ›</a>'+(full&&keysOf(r).free?bar(r,'free'):'')+'</div>'+(f?'<div class="p">'+esc(f)+'</div>':'')+(full?flist(r.data.files)+cbox(r,'free'):'');
+ h+=itemsOf(r).map(function(a){var x=a[0],n=esc(nm_(x));return full?fold(r.id+a[1],x.t,x.t,n,itTxt(x),bar(r,a[1]),sheet(x,d),cbox(r,a[1])):'<a class="li" href="#r/'+esc(r.id)+'">'+ic(x.t)+'<span class="hg"><b>'+n+'</b> <span>'+esc(itTxt(x))+'</span></span></a>'}).join('');
+ return h+ex.map(function(x){var n=XN[x.kind],c=IC[x.kind]?x.kind:'memo';return full?fold(x.id,x.kind,c,n,title(x),bar(x,''),'<div class="exb">'+fields(x,x.data)+'<a class="dl" href="#r/'+esc(x.id)+'">보고 열기 ›</a></div>',cbox(x,'')):'<a class="li" href="#r/'+esc(x.id)+'">'+ic(c)+'<span class="hg"><b>'+n+'</b> <span>'+esc(title(x))+'</span></span></a>'}).join('')}
+/* 모든 교역자의 하루: 한 사람에 한 칸씩 짧게 */
+/* 교육부서 교역자는 옅은 파랑, 부목사는 남색 */
+function ed_(m){return edu(m)&&!assoc(m)?' class="ed"':''}
+function kinds(a){return a&&edus().length?'<div class="kd"><span><i></i>부목사</span><span><i class="ed"></i>교육부서</span></div>':''}
+function allDay(d,ps,long){return ps.filter(function(m){return dayRep(m.pid,d)||exOf(m.pid,d).length}).map(function(m){var r=dayRep(m.pid,d),x=r||exOf(m.pid,d)[0],c=tally(m.pid,d),f=freeOf(r).split('\n').filter(Boolean).join(' · ');
+  return '<a class="pr" href="#r/'+esc(x.id)+'"><em'+ed_(m)+'>'+esc(ini(m.pid))+'</em><span>'+(f?'<span class="c'+(long?2:1)+'">'+esc(f)+'</span>':'')+(Object.keys(c).length?'<span class="cc">'+(long?Object.keys(c).map(function(k){return k+' '+c[k]}).join(' · '):esc(gist(m.pid,d).slice(0,itemsOf(r).length+exOf(m.pid,d).length).join(' · ')))+'</span>':'')+'</span>'+(ST_[x.seen?'ok':'up']+((x.msgs||[]).length?ST_.cm:''))+'</a>'}).join('')}
+function block(d,r,inner){return '<section class="dy'+(d===today()?' td':'')+'" id="d-'+d+'"><div class="dc"><b>'+ +d.slice(8)+'</b><i>'+'일월화수목금토'[new Date(d+'T00:00:00Z').getUTCDay()]+'</i>'+(r?ST_[r.seen?'ok':'up']+((r.msgs||[]).length?ST_.cm:''):'')+'</div><div class="db">'+inner+'</div></section>'}
+function who_(pid){if(!boss)return ME.pid;return staff().some(function(m){return m.pid===pid})?pid:'all'}
+function people(kind,pid,at){if(!boss)return '';var n=staff().filter(function(m){return m.active||m.pid===pid}).length;return '<div class="pp noprint" style="--r:'+Math.max(1,Math.ceil(n/4))+'"><a href="#'+kind+'/all/'+at+'"'+(pid==='all'?' aria-current="true"':'')+'>전체</a>'+staff().filter(function(m){return m.active||m.pid===pid}).map(function(m){return '<a href="#'+kind+'/'+esc(m.pid)+'/'+at+'"'+(m.pid===pid?' aria-current="true"':'')+'>'+esc(m.name.split(' ')[0])+'</a>'}).join('')+'</div>'}
+function sums(pid,ds){var c=[0,0,0];ds.forEach(function(d){(pid==='all'?staff().map(function(m){return m.pid}):[pid]).forEach(function(p){var x=tally(p,d);['심방','회의','면담'].forEach(function(n,i){c[i]+=x[n]||0})})});var h=['심방','회의','면담'].map(function(n,i){return c[i]?'<span>'+n+' <b>'+c[i]+'</b></span>':''}).join('');return h?'<div class="figs">'+h+'</div>':''}
+function waitFor(w,re){app.innerHTML='<p class="empty">불러오는 중…</p>';w.then(function(){if(re.test(hs()))render()},function(e){app.innerHTML='<p class="err">'+esc(why(e))+'</p>'})}
+function prt(){return DEMO?'':'<button class="btn w noprint" id="prt">인쇄하기</button>'}
+function wirePage(){on('[data-w]',function(b){go(b.dataset.w,1)});on('#prt',function(){[].forEach.call(app.querySelectorAll('details'),function(x){x.open=true});window.print()});on('[data-jump]',function(b){var x=$('d-'+b.dataset.jump);if(x)x.scrollIntoView({block:'center',behavior:'smooth'})})}
+function weekPage(pid,t){pid=who_(pid);t=tueOf(/^\d{4}-\d\d-\d\d$/.test(t||'')?t:today());head('주간보고',1);nav('home');var w=needWeek(t);if(w)return waitFor(w,/^#week(\/|$)/);
+ var all_=pid==='all',ps=staff(),ds=wdays(t,all_?null:boss?ps.filter(function(m){return m.pid===pid})[0]:ME),mon=addDay(t,6);if(reps().some(function(r){return r.day===mon&&(all_||r.pid===pid)}))ds.push(mon);
+ var nw=all_?[]:reps().filter(function(r){return r.pid===pid&&ds.indexOf(r.day)>=0&&!r.seen&&r.status!=='wait'}),nm=all_?'모든 교역자':boss?ps.filter(function(m){return m.pid===pid})[0].name:ME.name;
+ app.innerHTML=seg('week')+wkNav(t,'week/'+pid+'/')+people('week',pid,t)+(wkOpen(t)?'':'<p class="s noprint" style="text-align:center;margin:0 0 10px">일요일 오후 3시에 마무리됩니다. 지금까지 올린 보고입니다.</p>')+
+ '<h2 class="ti">'+esc(nm)+' <small>'+range(t)+'</small></h2>'+kinds(all_)+'<div class="card diary">'+ds.map(function(d){var r=all_?null:dayRep(pid,d);return block(d,r,all_?allDay(d,ps,1)||'<span class="s">'+(d>today()?'':'보고 없음')+'</span>':oneDay(pid,d,1))}).join('')+'</div>'+sums(pid,ds)+(all_?schTable(t):'')+
+ (boss&&!all_?(nw.length?'<button class="btn noprint" id="wok">이 주 보고 모두 확인했습니다</button>':'')+'<a class="btn w noprint" href="#order/'+encodeURIComponent(pid)+'">지시 내리기</a>':'')+prt();wirePage();
+ on('#wok',function(b){act(b,function(){return commit(nw.map(function(r){return W('reports/'+r.id,{set:seenSet(r),now:['up'],pre:r._u})})).then(function(){return Promise.all(nw.map(function(r){return get('reports/'+r.id)}))}).then(function(x){put(x.filter(Boolean))})},function(){toast('확인했습니다');render()})})}
+function monthPage(pid,m){pid=who_(pid);m=/^\d{4}-\d\d$/.test(m||'')?m:today().slice(0,7);head('월간보고',1);nav('home');if(!months[m])return waitFor(loadMonth(m),/^#month(\/|$)/);
+ function mv(n){var d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)}
+ var all_=pid==='all',ps=staff(),ds=[],d=m+'-01';while(d.slice(0,7)===m){ds.push(d);d=addDay(d,1)}
+ var nm=all_?'모든 교역자':boss?ps.filter(function(x){return x.pid===pid})[0].name:ME.name,has=ds.filter(function(d){return reps().some(function(r){return r.day===d&&(all_||r.pid===pid)})});
+ var cells=ds.map(function(d){var c='',on_=has.indexOf(d)>=0;if(on_){if(all_){var q=ps.filter(function(x){return dayRep(x.pid,d)||exOf(x.pid,d).length});c=q.slice(0,q.length>8?7:8).map(function(x){return '<i'+ed_(x)+(q.length>4?' style="-webkit-line-clamp:2"':'')+'><em>'+esc(ini(x.pid))+'</em> '+esc(gist(x.pid,d)[0]||'업무보고')+'</i>'}).join('')+(q.length>8?'<u>+'+(q.length-7)+'명</u>':'')}
+   else{var y=gist(pid,d);c=(y.length?y:['업무보고']).slice(0,y.length>3?2:3).map(function(v){return '<i>'+esc(v)+'</i>'}).join('')+(y.length>3?'<u>+'+(y.length-2)+'</u>':'')}}
+  return '<button type="button"'+(on_?' data-jump="'+d+'"':' disabled')+' class="'+(on_?'has':'')+(d===today()?' td':'')+'" aria-label="'+esc(dayStr(d))+(on_?'':', 보고 없음')+'"><b>'+ +d.slice(8)+'</b><span>'+c+'</span></button>'}).join('');
+ app.innerHTML=seg('month')+'<div class="wknav noprint"><button class="sm" data-w="month/'+esc(pid)+'/'+mv(-1)+'">‹ 이전</button><span>'+m.slice(0,4)+'년 '+ +m.slice(5)+'월</span><button class="sm" data-w="month/'+esc(pid)+'/'+mv(1)+'"'+(m>=today().slice(0,7)?' disabled style="opacity:.4"':'')+'>다음 ›</button></div>'+people('month',pid,m)+
+ '<h2 class="ti">'+esc(nm)+' <small>'+m.slice(0,4)+'년 '+ +m.slice(5)+'월</small></h2>'+kinds(all_)+'<div class="mg">'+'일월화수목금토'.split('').map(function(x){return '<i class="wd">'+x+'</i>'}).join('')+'<span style="grid-column:span '+(new Date(m+'-01T00:00:00Z').getUTCDay()||7)+'"'+(new Date(m+'-01T00:00:00Z').getUTCDay()?'':' hidden')+'></span>'+cells+'</div>'+
+ (has.length?'<div class="card diary">'+has.map(function(d){return block(d,all_?null:dayRep(pid,d),all_?allDay(d,ps):oneDay(pid,d))}).join('')+'</div>'+sums(pid,ds):'<p class="empty">이 달에는 아직 보고가 없습니다.</p>')+prt();wirePage()}
+function assocs(){return staff().filter(function(m){return m.active&&assoc(m)})}
+function edus(){return staff().filter(function(m){return m.active&&!assoc(m)&&edu(m)})}
+function wkRow(m,t){var ds=wdays(t,m),rs=ds.map(function(d){return dayRep(m.pid,d)}),c=[0,0,0,0,0],nw=0;rs.forEach(function(r){if(r){if(r.data.v===2){var x=cnt(r.data);x.forEach(function(v,i){c[i]+=v})}if(!r.seen)nw++}});
+ return '<div class="card wr"><a class="wl" href="#week/'+esc(m.pid)+'/'+t+'"><span class="t">'+esc(m.name)+' ›'+(edu(m)?' <small>'+esc(m.depts.join(', '))+'</small>':'')+'</span>'+(nw?'<span class="nw">new '+nw+'</span>':'')+'<span class="ct">'+['심방','회의','면담'].map(function(n,i){return c[i]?'<span>'+n+' <b>'+c[i]+'</b></span>':''}).join('')+'</span></a><div class="mini"'+wins_(ds.length)+'>'+rs.map(function(r,i){return r?'<a href="#r/'+esc(r.id)+'" aria-label="'+esc(dayStr(ds[i])+stTxt(r))+'">'+win((dow(ds[i])+5)%7,r)+'</a>':'<span>'+win((dow(ds[i])+5)%7,r)+'</span>'}).join('')+'</div></div>'}
+/* 담임목사 첫 화면: 부목사별 이번 주 창문. 일요일 오후 3시부터 한 주 보고로 바뀜 */
+function weekCards(){var t=tueOf(today()),as=assocs(),es=edus();if(!as.length&&!es.length||needsLoad(t))return '';function g(l,n){return l.length?'<h2>'+(wkOpen(t)?n+' 한 주 보고':'이번 주 '+n+' 보고')+'</h2>'+l.map(function(m){return wkRow(m,t)}).join(''):''}
+ return g(as,'부목사')+schTable(t)+g(es,'교육부서')+legend()}
+/* 주일학교: 부서마다 한 줄. 누르면 그 보고가 열림 */
+function schTable(t){var d=addDay(t,5),rows=[];if(d>today())return '';staff().forEach(function(m){if(!m.active||!edu(m))return;var r=dayRep(m.pid,d);m.depts.forEach(function(p){rows.push([p,m,r,((r&&r.data.items)||[]).filter(function(x){return x.t==='sch'&&x.dept===p})[0]])})});if(!rows.length)return '';
+ function c(n,p){return p||n?'<b>'+esc(p||'–')+'</b>'+(n?'<span class="s"> / '+esc(n)+'</span>':''):'–'}
+ return '<h2>주일학교 출석 <small>'+esc(dayStr(d))+'</small></h2><table class="sct"><tr><th>부서</th><th>학생</th><th>선생님</th><th></th></tr>'+rows.map(function(a){var x=a[3];return '<tr><td><span class="t">'+esc(a[0])+'</span><div class="s">'+esc(a[1].name)+'</div></td>'+(x?'<td>'+c(x.sn,x.sp)+'</td><td>'+c(x.tn,x.tp)+'</td><td><a href="#r/'+esc(a[2].id)+'">보기</a></td>':'<td colspan="3"><span class="s">아직 없음</span></td>')+'</tr>'}).join('')+'</table>'}
+function needsLoad(t){var w=needWeek(t);if(!w)return false;w.then(function(){if(/^(#home)?$/.test(hs()))render()},function(){});return true}
+function weekList(t){t=tueOf(/^\d{4}-\d\d-\d\d$/.test(t||'')?t:today());head('교역자 한 주 보고',1);nav('more');var w=needWeek(t),as=assocs().concat(edus());if(w){app.innerHTML='<p class="empty">불러오는 중…</p>';w.then(function(){if(/^#weeks/.test(hs()))render()},function(e){app.innerHTML='<p class="err">'+esc(why(e))+'</p>'});return}
+ app.innerHTML=wkNav(t,'weeks/')+(wkOpen(t)?'':'<p class="s">이번 주는 일요일 오후 3시에 정리됩니다. 누르면 지금까지 올린 보고를 볼 수 있습니다.</p>')+(as.map(function(m){return wkRow(m,t)}).join('')||'<p class="empty">부목사나 교육부서 교역자 계정이 아직 없습니다.</p>');on('[data-w]',function(b){go(b.dataset.w,1)})}
+
+/* 더보기 */
+function more(){head(boss?'더보기':'내 정보');nav('more');app.innerHTML='<div class="card"><span class="t">'+esc(ME.name)+'</span><div class="s">'+esc(ME.title)+'</div></div>'+
+ (boss?'<a class="card t" href="#weeks">교역자 한 주 보고</a><a class="card t" href="#att">출퇴근 현황</a><a class="card t" href="#attm">출퇴근 월별 요약</a><a class="card t" href="#acct">직원 계정 관리</a>':'')+
+ '<a class="card t" href="#pw">비밀번호 바꾸기</a><button class="btn w" id="lo">로그아웃</button><p class="ver">'+VER+'</p>';on('#lo',function(){logout()})}
+
+function att(d){d=/^\d{4}-\d\d-\d\d$/.test(d)?d:today();head('출퇴근 현황',1);nav('more');var ps=attPeople(d);
+ app.innerHTML='<div class="row" style="margin-bottom:12px"><button class="sm" data-d="'+addDay(d,-1)+'">‹ 전날</button><span class="t g" style="text-align:center">'+esc(dayStr(d))+'</span><button class="sm" data-d="'+addDay(d,1)+'"'+(d>=today()?' disabled style="opacity:.4"':'')+'>다음 날 ›</button></div>'+
+ (!A[d]?'<p class="empty">불러오는 중…</p>':ps.length?'<table><tr><th>이름</th><th>출퇴근</th><th>근무시간</th></tr>'+ps.map(function(p){return '<tr><td><span class="t">'+esc(p.name)+'</span></td><td>'+attTxt(p)+(p.note?'<div class="s">'+esc(p.note)+'</div>':'')+'</td><td>'+esc(hours(p.mins)||'—')+'</td></tr>'}).join('')+'</table>':'<p class="empty">이 날짜의 출퇴근 기록이 없습니다.</p>')+
+ (A[d]&&A[d].up?'<p class="s">교회 태블릿이 '+esc(when(A[d].up))+'에 보낸 기록입니다.</p>':'');
+ on('[data-d]',function(b){go('att/'+b.dataset.d,1)});if(!A[d])loadAtt(d).then(function(){if(/^#att(\/|$)/.test(hs()))render()},function(e){toast(why(e))})}
+var AM={};
+function attMonth(m){m=/^\d{4}-\d\d$/.test(m)?m:today().slice(0,7);head('출퇴근 월별 요약',1);nav('more');function mv(n){var d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)}
+ var h='<div class="row" style="margin-bottom:12px"><button class="sm" data-m="'+mv(-1)+'">‹ 전달</button><span class="t g" style="text-align:center">'+m.slice(0,4)+'년 '+ +m.slice(5)+'월</span><button class="sm" data-m="'+mv(1)+'"'+(m>=today().slice(0,7)?' disabled style="opacity:.4"':'')+'>다음 달 ›</button></div>';
+ if(!AM[m])h+='<p class="empty">불러오는 중…</p>';else{var by={},od=[];AM[m].sort(function(a,b){return a.day<b.day?-1:1}).forEach(function(d){Object.keys(d.people||{}).forEach(function(k){var p=d.people[k];if(!by[p.name]){by[p.name]={n:0,t:0,no:[]};od.push(p.name)}var x=by[p.name];if(p.in){x.n++;x.t+=+p.mins||0;if(!p.out&&d.day<today())x.no.push(+d.day.slice(8)+'일')}})});
+  h+=od.length?'<table><tr><th>이름</th><th>출근한 날</th><th>근무시간</th></tr>'+od.map(function(n){var x=by[n];return '<tr><td class="t">'+esc(n)+'</td><td>'+x.n+'일'+(x.no.length?'<div class="s">퇴근 미기록 '+x.no.join(', ')+'</div>':'')+'</td><td>'+esc(hours(x.t)||'—')+'</td></tr>'}).join('')+'</table>':'<p class="empty">이 달의 기록이 없습니다.</p>'}
+ app.innerHTML=h;on('[data-m]',function(b){go('attm/'+b.dataset.m,1)});if(!AM[m])find('attendance',[['ym','EQUAL',m]]).then(function(d){AM[m]=d;setTimeout(function(){delete AM[m]},6e5);if(/^#attm/.test(hs()))render()},function(e){toast(why(e))})}
+
+/* 직원 계정 */
+function invite(m,pw){return m.name+' 님, 교회 업무보고 앱 안내입니다.\n\n1. 아래 주소를 누르세요. 카톡 안에서 열리면 [기본 브라우저로 열기]를 눌러 주세요.\n'+appLink()+'\n\n2. 홈 화면에 추가하세요.\n아이폰: 사파리 공유 버튼 → 홈 화면에 추가\n안드로이드: 크롬 점 세 개 메뉴 → 홈 화면에 추가\n\n3. 새로 생긴 "업무보고" 아이콘을 열고 로그인하세요.\n이름: '+m.login+'\n비밀번호: '+pw+'\n\n로그인한 뒤 [내 정보]에서 비밀번호를 바꿔 주세요.'}
+/* 새 로그인 계정을 만들고 직원과 연결. old가 있으면 예전 로그인은 끊음 */
+function makeAcct(m,old){var pw=rnd(8),mail='u'+rnd(18)+'@church-report.local';
+ return (old?Promise.resolve(null):get('logins/'+encodeURIComponent(m.login),1)).then(function(x){if(x){var e=new Error('dup');e.say='로그인 이름 "'+m.login+'"이(가) 이미 있습니다. 다른 이름을 적어 주세요.';throw e}
+  return acct('signUp',{email:mail,password:pw,returnSecureToken:true})}).then(function(u){
+  var ws=[W('members/'+u.localId,{create:1,now:['at'],set:{pid:m.pid,name:m.name,title:m.title,role:'staff',login:m.login,active:true,mark:m.mark||'',ord:m.ord||'',depts:m.depts||[],days:m.days||''}})];
+  if(old)ws.push(W('members/'+old.id,{set:{active:false}}));
+  var l=W('logins/'+m.login,{set:{email:mail}});delete l.currentDocument;ws.push(l);return commit(ws)}).then(loadMem).then(function(){return pw})}
+var shown=null;
+function accounts(){head('직원 계정 관리',1);nav('more');var st=staff(),have=st.map(function(m){return m.name}),cand={};
+ Object.keys(A).forEach(function(d){attPeople(d).forEach(function(p){if(have.indexOf(p.name)<0)cand[p.name]=p.role})});var cs=Object.keys(cand),h='';
+ if(shown){var one=shown.length===1;h+='<div class="card" style="border:2px solid var(--g)"><div class="t">'+(one?esc(shown[0].m.name)+' 님 안내문':'안내문 '+shown.length+'장')+'</div><p class="s" style="margin:2px 0 8px">비밀번호는 지금만 보입니다. '+(one?'본인에게만 보내 주세요.':'이 화면을 떠나기 전에 한 분씩 본인에게만 보내 주세요. 놓친 분은 [새 비밀번호]로 다시 만들 수 있습니다.')+'</p>'+shown.map(function(x,i){var ta='<textarea id="iv'+(i||'')+'" readonly style="min-height:230px;font-size:calc(15px*var(--t))">'+esc(x.t)+'</textarea>';return (one?ta:'<details class="set" data-inv="'+i+'"><summary><b>'+esc(x.m.name)+'</b> <span data-sent="'+i+'">'+(x.sent?'✓ 보냄':'')+'</span> 안내문 보기</summary>'+ta+'</details>')+'<div class="btns">'+(navigator.share?'<button class="btn" data-shr="'+i+'">카톡 등으로 보내기</button>':'')+'<button class="btn '+(navigator.share?'w':'')+'" data-cp="'+i+'">복사하기</button></div>'}).join('')+'</div>'}
+ h+='<p class="err" id="err"></p>';
+ if(cs.length)h+='<h2>계정이 없는 직원</h2>'+cs.map(function(n){return '<div class="card row"><span class="g"><span class="t">'+esc(n)+'</span><br><span class="s">'+esc(cand[n])+'</span></span><button class="sm" data-mk="'+esc(n)+'">계정 만들기</button></div>'}).join('');
+ if(st.length)h+='<h2>계정이 있는 직원</h2>'+st.map(function(m){return '<div class="card"><div class="row"><span class="g"><span class="t">'+esc(m.name)+'</span> <span class="s">'+esc(m.title)+'</span><br><span class="s">로그인 이름: '+esc(m.login)+(m.active?'':' · 사용 중지')+'</span></span></div>'+(m.active?'<details class="set" data-dk="set_'+esc(m.id)+'"'+(OPEN['set_'+m.id]?' open':'')+'><summary>표시 글자 <b>'+esc(ini(m.pid))+'</b>'+(edu(m)?' · '+esc(m.depts.join(', ')):'')+' 정하기</summary><label for="k_'+esc(m.id)+'">표시 글자 <i>(주간·월간보고)</i></label><input id="k_'+esc(m.id)+'" maxlength="2" autocomplete="off" value="'+esc(ini(m.pid))+'"><label for="o_'+esc(m.id)+'">이름 순서 <i>(작은 숫자가 앞, 교육부서는 부목사 다음)</i></label><input id="o_'+esc(m.id)+'" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="예: 1" value="'+esc(m.ord||'')+'"><label for="p_'+esc(m.id)+'">맡은 교육부서 <i>(없으면 비워 두세요)</i></label><input id="p_'+esc(m.id)+'" autocomplete="off" placeholder="예: 중고등부, 청년부" value="'+esc((m.depts||[]).join(', '))+'"><label>근무 요일 <i>(고르지 않으면 화~일 모두)</i></label><div class="dys">'+[2,3,4,5,6,0].map(function(d){return '<label><input type="checkbox" value="'+d+'"'+((m.days||'').indexOf(d)>=0?' checked':'')+'><span>'+'일월화수목금토'[d]+'</span></label>'}).join('')+'</div><button class="btn" data-sg="'+esc(m.id)+'">저장</button></details>':'')+'<div class="row wrap" style="margin-top:8px"><button class="sm" data-rs="'+esc(m.id)+'">'+(m.active?'새 비밀번호':'다시 사용')+'</button>'+(m.active?'<button class="sm" style="color:var(--red);border-color:var(--red)" data-off="'+esc(m.id)+'">사용 중지</button>':'')+'</div></div>'}).join('');
+ h+='<h2>명단으로 한꺼번에 만들기</h2><div class="card"><details class="set" data-dk="bulk"'+(OPEN.bulk?' open':'')+' style="border-top:0;margin-top:0;padding-top:0"><summary>명단 붙여 넣기</summary><label for="bl">명단 <i>(한 줄에 한 명)</i></label><textarea id="bl" style="min-height:150px" placeholder="이름 | 직분 | 표시 글자 | 순서 | 교육부서 | 근무 요일"></textarea><button class="btn" id="bulk">모두 만들기</button></details></div>';
+ h+='<h2>직접 추가</h2><div class="card"><label for="an" style="margin-top:0">이름 <i>(출퇴근 시트에 적힌 이름과 똑같이)</i></label><input id="an" placeholder="예: 홍길동 목사"><label for="at">직분</label><input id="at" placeholder="예: 부목사"><button class="btn" id="add">계정 만들기</button></div>';
+ app.innerHTML=h;
+ function mk(b,name,ti){name=name.trim();if(!name){$('err').textContent='이름을 적어 주세요.';$('err').scrollIntoView({block:'center'});return}
+  if(have.indexOf(name)>=0){$('err').textContent='이미 계정이 있는 이름입니다.';$('err').scrollIntoView({block:'center'});return}
+  var lg=name.split(/\s+/)[0].replace(/\//g,''),used=MEM.map(function(m){return m.login});if(used.indexOf(lg)>=0)lg=name.replace(/[\s\/]/g,'');var m={pid:rnd(12),name:name,title:ti.trim()||'직원',login:lg};act(b,function(){return makeAcct(m)},done(m))}
+ function done(m){return function(pw){shown=[{m:m,t:invite(m,pw)}];accounts();window.scrollTo(0,0)}}
+ on('[data-mk]',function(b){mk(b,b.dataset.mk,cand[b.dataset.mk]||'')});on('#add',function(b){mk(b,$('an').value,$('at').value)});
+ function byId(i){return MEM.filter(function(m){return m.id===i})[0]}
+ var sure='';function twice(b,t){if(sure===t)return true;sure=t;b.textContent='한 번 더 누르면 실행';return false}
+ on('[data-rs]',function(b){var o=byId(b.dataset.rs);if(!twice(b,'r'+o.id))return;act(b,function(){return makeAcct(o,o)},done(o))});
+ on('[data-sg]',function(b){var o=byId(b.dataset.sg),v=$('k_'+o.id).value.trim(),x=v&&st.filter(function(m){return m.pid!==o.pid&&m.active&&ini(m.pid)===v})[0];if(x){toast('"'+v+'"은(는) '+x.name+' 님이 쓰는 글자입니다');return}
+  var dp=$('p_'+o.id).value.split(',').map(function(q){return q.trim()}).filter(function(q,i,l){return q&&l.indexOf(q)===i}),dy=[].map.call(b.parentNode.querySelectorAll('.dys input:checked'),function(q){return q.value}).join('');
+  act(b,function(){return commit([W('members/'+o.id,{set:{mark:v,ord:$('o_'+o.id).value.replace(/\D/g,''),depts:dp,days:dy.length===6?'':dy}})]).then(loadMem)},function(){delete OPEN['set_'+o.id];toast('저장했습니다');accounts()})});
+ on('[data-off]',function(b){var o=byId(b.dataset.off);if(!twice(b,'o'+o.id))return;act(b,function(){return commit([W('members/'+o.id,{set:{active:false}})]).then(loadMem)},function(){toast('사용을 중지했습니다. 예전 보고는 남아 있습니다.');accounts()})});
+ function sent(i){shown[i].sent=1;var e=app.querySelector('[data-sent="'+i+'"]');if(e)e.textContent='✓ 보냄'}
+ on('[data-cp]',function(b){var i=+b.dataset.cp,t=$('iv'+(i||''));function ok(){toast(shown[i].m.name+' 님 안내문을 복사했습니다');sent(i)}(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(ok,function(){var d=t.closest('details');if(d)d.open=true;t.focus();t.select();try{if(document.execCommand('copy'))ok()}catch(e){}})});
+ on('[data-shr]',function(b){var i=+b.dataset.shr;navigator.share({text:shown[i].t}).then(function(){sent(i)},function(){})});
+ // 명단을 붙여 넣어 한꺼번에: 이름 | 직분 | 표시 글자 | 순서 | 교육부서 | 근무 요일
+ on('#bulk',function(b){var bad='',ls_=$('bl').value.split('\n').filter(function(l){return l.trim()}).map(function(l,n){var c=l.split(/[|\t]/).map(function(q){return q.trim()}),d='';if(c[0].length<2||!c[1])bad=bad||(n+1)+'번째 줄에 이름과 직분이 모두 있어야 합니다.';(c[5]||'').split('').forEach(function(q){var k='일월화수목금토'.indexOf(q);if(k>=0&&d.indexOf(k)<0)d+=k});
+   return {name:c[0],title:c[1],mark:(c[2]||'').slice(0,2),ord:(c[3]||'').replace(/\D/g,''),depts:(c[4]||'').split(',').map(function(q){return q.trim()}).filter(Boolean),days:d.length>=6?'':d}});
+  function err(t){$('err').textContent=t;$('err').scrollIntoView({block:'center'})}
+  if(bad||!ls_.length)return err(bad||'명단을 붙여 넣어 주세요.');
+  var made=[],up=0,c=Promise.resolve();b.disabled=true;
+  ls_.forEach(function(m,n){c=c.then(function(){b.textContent=(n+1)+' / '+ls_.length+' 만드는 중…';var o=st.filter(function(x){return x.name===m.name})[0];
+    if(o){up++;return commit([W('members/'+o.id,{set:{title:m.title,mark:m.mark,ord:m.ord,depts:m.depts,days:m.days}})])}
+    var lg=m.name.split(/\s+/)[0].replace(/\//g,'');if(MEM.some(function(x){return x.login===lg}))lg=m.name.replace(/[\s\/]/g,'');m.pid=rnd(12);m.login=lg;return makeAcct(m).then(function(pw){made.push({m:m,t:invite(m,pw)})})})});
+  c.then(function(){return ''},function(e){return (made.length+up)+'명까지 되었습니다. '+why(e)+' 같은 명단으로 다시 누르면 이어서 만듭니다.'}).then(function(t){return loadMem().catch(function(){}).then(function(){var keep=$('bl')&&$('bl').value;if(made.length)shown=made;if(!t)delete OPEN.bulk;accounts();if(t){$('bl').value=keep||'';err(t)}else{window.scrollTo(0,0);toast(made.length+'명의 계정을 만들었습니다'+(up?', '+up+'명은 설정만 바꿨습니다':''))}})})})}
+
+function pw(){head('비밀번호 바꾸기',1);nav('more');app.innerHTML='<form id="fm"><label for="p0">지금 비밀번호</label><input id="p0" type="password" autocomplete="current-password"><label for="p1">새 비밀번호 <i>(8자 이상)</i></label><input id="p1" type="password" autocomplete="new-password"><label for="p2">새 비밀번호 한 번 더</label><input id="p2" type="password" autocomplete="new-password"><p class="err" id="err"></p><button class="btn" id="sv">바꾸기</button></form>';
+ $('fm').onsubmit=function(e){e.preventDefault();var a=$('p0').value,b=$('p1').value;if(b.length<8){$('err').textContent='새 비밀번호는 8자 이상으로 적어 주세요.';return}if(b!==$('p2').value){$('err').textContent='새 비밀번호 두 칸이 서로 다릅니다.';return}
+  act($('sv'),function(){return token().then(function(t){return acct('lookup',{idToken:t})}).then(function(r){return acct('signInWithPassword',{email:r.users[0].email,password:a,returnSecureToken:true})}).then(function(r){return acct('update',{idToken:r.idToken,password:b,returnSecureToken:true})}).then(function(r){keep(r.idToken&&r.refreshToken?r:Object.assign({},S,r))})},function(){toast('비밀번호를 바꿨습니다');go('more',1)})}}
+
+/* ===== 로그인 ===== */
+function kakao(){return /KAKAOTALK/i.test(navigator.userAgent)?'<div class="note">카톡 안에서 열렸습니다. 홈 화면에 추가하려면 기본 브라우저로 열어 주세요.<a class="btn" href="kakaotalk://web/openExternal?url='+encodeURIComponent(location.href+(setupKey?'#setup='+setupKey:''))+'">기본 브라우저로 열기</a></div>':''}
+function login(msg){ME=null;head('업무보고');$('nav').hidden=true;app.innerHTML='<div class="login">'+kakao()+'<h2>로그인</h2><form id="fm"><label for="li">이름 <i>(담임목사님은 이메일)</i></label><input id="li" autocomplete="username" autocapitalize="off" value="'+esc(ls('rp_id')||'')+'"><label for="lp">비밀번호</label><input id="lp" type="password" autocomplete="current-password"><p class="err" id="err">'+esc(msg||'')+'</p><button class="btn" id="sv">들어가기</button></form>'+
+ '<button class="btn w" id="fg">비밀번호를 잊었습니다</button><p class="ver">'+VER+'</p></div>';
+ $('fm').onsubmit=function(e){e.preventDefault();var i=$('li').value.trim(),p=$('lp').value.trim();if(!i||!p){$('err').textContent='이름과 비밀번호를 모두 적어 주세요.';return}
+  act($('sv'),function(){return mail(i).then(function(m){return acct('signInWithPassword',{email:m,password:p,returnSecureToken:true})}).then(function(r){keep(r);ls('rp_id',i);return enter()})},function(){})};
+ on('#fg',function(b){var i=$('li').value.trim();if(i.indexOf('@')<0){$('err').textContent='직원은 담임목사님께 말씀드리면 새 비밀번호를 만들어 드립니다. 담임목사님은 이름 칸에 이메일을 적고 다시 눌러 주세요.';return}
+  act(b,function(){return acct('sendOobCode',{requestType:'PASSWORD_RESET',email:i})},function(){login('비밀번호를 다시 정하는 메일을 보냈습니다. 메일함과 스팸함을 확인해 주세요.')})})}
+function mail(i){if(i.indexOf('@')>0)return Promise.resolve(i);return get('logins/'+encodeURIComponent(i.replace(/[\s\/]/g,'')),1).then(function(x){if(x)return x.email;return get('logins/'+encodeURIComponent(i.split(/\s+/)[0].replace(/\//g,'')),1).then(function(y){if(y)return y.email;throw new Error('EMAIL_NOT_FOUND')})})}
+function logout(m){S=null;ls('rp_ses',null);R={};A={};AM={};MEM=[];months={};shown=null;maxUp='';patAll=false;F={who:'',kind:'',st:'',ym:today().slice(0,7)};try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('rp_d_')===0)localStorage.removeItem(k)})}catch(e){}
+ history.replaceState(null,'',location.pathname+location.search+'#home');login(typeof m==='string'?m:'')}
+function setup(){head('담임목사 계정 만들기');app.innerHTML='<div class="login">'+kakao()+'<p>모든 보고를 보고 지시할 수 있는 계정입니다. 처음 한 번만 만듭니다.</p><form id="fm"><label for="sn">직원에게 보일 이름</label><input id="sn" value="담임목사"><label for="se">이메일 <i>(비밀번호를 잊었을 때 메일을 받는 주소)</i></label><input id="se" type="email" autocomplete="username"><label for="s1">비밀번호 <i>(8자 이상)</i></label><input id="s1" type="password" autocomplete="new-password"><label for="s2">비밀번호 한 번 더</label><input id="s2" type="password" autocomplete="new-password"><p class="err" id="err"></p><button class="btn" id="sv">계정 만들기</button></form><button class="btn w" id="ll">이미 만들었습니다. 로그인하기</button></div>';
+ on('#ll',function(){setupKey='';login()});
+ $('fm').onsubmit=function(e){e.preventDefault();var n=$('sn').value.trim()||'담임목사',m=$('se').value.trim(),p=$('s1').value;if(!/.+@.+\..+/.test(m)){$('err').textContent='이메일을 정확히 적어 주세요.';return}
+  if(p.length<8){$('err').textContent='비밀번호는 8자 이상으로 적어 주세요.';return}if(p!==$('s2').value){$('err').textContent='비밀번호 두 칸이 서로 다릅니다.';return}
+  act($('sv'),function(){var u;return acct('signUp',{email:m,password:p,returnSecureToken:true}).catch(function(e){if(/EMAIL_EXISTS/.test(e.message))return acct('signInWithPassword',{email:m,password:p,returnSecureToken:true});throw e})
+   .then(function(r){u=r;return commit([W('config/pastor',{create:1,set:{uid:r.localId,key:setupKey}}),W('members/'+r.localId,{create:1,now:['at'],set:{pid:'pastor',name:n,title:'담임목사',role:'pastor',login:'',active:true}})],r.idToken)})
+   .then(function(){keep(u);ls('rp_id',m);setupKey='';return enter()},function(e){if(e.st===403||e.st===409){e.say='담임목사 계정이 이미 만들어져 있거나, Firebase 규칙이 아직 새것으로 바뀌지 않았습니다. 이미 만드셨다면 아래에서 로그인해 주세요.'}throw e})},function(){})}}
+function enter(){SEL='';return get('members/'+S.uid).then(function(m){if(!m||!m.active){logout('이 계정은 지금 사용할 수 없습니다. 목사님께 새 비밀번호를 받아 주세요.');return}
+ ME=m;boss=m.role==='pastor';app.innerHTML='<p class="empty">보고를 불러오는 중…</p>';return loadAll().then(function(){render()},function(e){ME=null;throw e})})}
+
+if(DEMO)DEMO.start(function(u){S={uid:u};R={};A={};months={};maxUp='';patAll=false;depth=0;return enter()},function(){depth++;window.scrollTo(0,0);render()},function(){depth=Math.max(0,depth-1);window.scrollTo(0,0);render()});
+else if(!cfg){head('업무보고');app.innerHTML='<div class="login"><p>받으신 안내문의 주소를 눌러서 열어 주세요. 주소 뒷부분이 빠지면 열리지 않습니다.</p></div>'}
+else if(setupKey){if(S)S=null;setup()}
+else if(S){enter().catch(function(e){if(!S)return;app.innerHTML='<p class="err">'+esc(why(e))+'</p><button class="btn" onclick="location.reload()">다시 시도</button><button class="btn w" id="rl">다시 로그인하기</button>';on('#rl',function(){logout()})})}
+else login();
+})();
+</script></body></html>
